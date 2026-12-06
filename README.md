@@ -90,8 +90,9 @@ The agents, skills and commands are written once in `.claude/` and mirrored for 
 |---|---|---|---|
 | Rules | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` |
 | Commands | `/wakil.news` | `/wakil.news` (`.cursor/commands/`) or `/wakil-news` (skill) | `$wakil-news` (skill, also in `/skills`) |
-| Agents | `.claude/agents/` | `.cursor/agents/` | `.codex/agents/*.toml` |
-| Skills | `.claude/agents/<agent>/skills/` | `.agents/skills/` | `.agents/skills/` |
+| Agents | `.claude/agents/` | `.cursor/agents/` (also reads `.claude/agents/`) | `.codex/agents/*.toml` |
+| Skills | `.claude/skills/<agent>-<skill>/` | `.agents/skills/` (also reads `.claude/skills/`) | `.agents/skills/` |
+| Approval gate (`tools/approval-gate.cjs`) | `.claude/settings.json` hooks | `.cursor/hooks.json` (before shell / MCP calls) | `.codex/hooks.json` + `.codex/rules/wakil.rules` – approve once with `/hooks` |
 
 Open Cursor or Codex **on this folder** (the ecosystem root) and type the command form of your tool.
 Working in a project's code folder (a sub-folder, often its own git repo)? Run `node tools/sync-ai-tools.cjs --global`

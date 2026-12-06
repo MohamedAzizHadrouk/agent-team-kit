@@ -76,33 +76,34 @@ In Codex, commands are skills: type `$wakil-x` (or pick it in `/skills`). If the
 Delegate a task to a specialist with your tool's subagent feature – Claude Code: the Agent tool with
 `subagent_type: <agent>`; Cursor: `/<agent> <task>` or "use the <agent> subagent"; Codex: ask to spawn the custom
 agent `<agent>`. If your tool cannot run subagents, do the work yourself **as that agent**: read its definition file
-and its `skills/INDEX.md`, and follow them. Every specialist brief starts with
+and use its skills (`<agent>-*`, table below). Every specialist brief starts with
 `TASK: <entity>/<project|none>/<task-id>`.
 
 ## Skills (methods of the specialists)
-Each agent's skills are indexed in `.claude/agents/<agent>/skills/INDEX.md`. They are mirrored as Agent Skills in
-`.agents/skills/<agent>-<skill>/` for Cursor and Codex.
+Each agent's skills are native Claude Code skills in `.claude/skills/<agent>-<skill>/SKILL.md`, mirrored as Agent
+Skills in `.agents/skills/<agent>-<skill>/` for Cursor and Codex. An agent uses only its own (`<agent>-*`) and the
+ones listed in the `skills:` frontmatter of its definition.
 
 | Agent | Category | Skill | Use when |
 |---|---|---|---|
 | brand | naming | `brand-knockout-check` | naming, name ideas, product name, company name, check a name, trademark, domain, handle availability |
 | brand | strategy | `brand-positioning-statement` | positioning, value proposition, differentiation, "what makes us different", brand strategy phase, before any visual work |
-| fullstack-devops | delivery | `fullstack-devops-pre-deploy-checklist` | deploy, release, go live, staging, production, CI/CD, launch, migration |
 | fullstack-devops | performance | `fullstack-devops-core-web-vitals` | slow site, performance, page speed, Lighthouse, LCP, INP, CLS, SEO technical, landing page build |
-| fullstack-devops | security | `fullstack-devops-owasp-top10-review` | security review, auth, login, permissions, API, upload, payment, before merge or deploy, pentest prep, "is it secure |
-| learning-coach | resources | `learning-coach-resource-vetting` | find books, courses, tutorials, resources, add a resource, "best course for", reading list |
+| fullstack-devops | security | `fullstack-devops-owasp-top10-review` | security review, auth, login, permissions, API, upload, payment, before merge or deploy, pentest prep, 'is it secure' |
+| fullstack-devops | delivery | `fullstack-devops-pre-deploy-checklist` | deploy, release, go live, staging, production, CI/CD, launch, migration |
 | learning-coach | roadmap | `learning-coach-evidence-based-learning` | learning roadmap, study plan, milestones, how to learn, practice schedule, progress review, revision |
-| manager | delegation | `manager-write-brief` | delegate a card, brief a specialist, re-delegate after Needs Changes, PERSONAL BRAND brief, learning or news brief |
+| learning-coach | resources | `learning-coach-resource-vetting` | find books, courses, tutorials, resources, add a resource, "best course for", reading list |
 | manager | review | `manager-deliverable-review` | review a specialist's result, Step 4 check, Ready for Review, accept or send back, before asking the owner to approve |
-| marketing | copy | `marketing-copy-frameworks` | write copy, caption, ad, landing page, email, hook, headline, post text, CTA |
+| manager | delegation | `manager-write-brief` | delegate a card, brief a specialist, re-delegate after Needs Changes, PERSONAL BRAND brief, learning or news brief |
 | marketing | geo | `marketing-ai-search-visibility` | GEO, AEO, AI Overviews, AI Mode, ChatGPT / Perplexity / Gemini visibility, be cited by AI, llms.txt, answer engines |
+| marketing | copy | `marketing-copy-frameworks` | write copy, caption, ad, landing page, email, hook, headline, post text, CTA |
 | marketing | seo | `marketing-on-page-seo-audit` | SEO, Google ranking, keywords, page title, meta description, content brief, blog article, site audit, local SEO |
 | media | social | `media-carousel-design` | carousel, slides post, Instagram / LinkedIn carousel, swipe post, educational post, template series |
 | media | video | `media-short-video-script` | Reel, TikTok, YouTube Shorts, short video, video script, storyboard, hook, voice-over, subtitles |
-| news-curator | trends | `news-curator-trend-signal-scoring` | TRENDS.md, growing trends, emerging topics, weak signals, "what is rising", compare with previous days |
 | news-curator | verification | `news-curator-sift-check` | every news item, breaking news, surprising claim, single-source story, social media post, statistics |
-| ui-ux | accessibility | `ui-ux-wcag-22-check` | accessibility, a11y, WCAG, contrast, keyboard, focus, screen reader, forms, login, touch targets, design review |
+| news-curator | trends | `news-curator-trend-signal-scoring` | TRENDS.md, growing trends, emerging topics, weak signals, "what is rising", compare with previous days |
 | ui-ux | evaluation | `ui-ux-heuristic-review` | UX review, audit an existing app or site, what is wrong with this screen, redesign, usability, before handoff |
+| ui-ux | accessibility | `ui-ux-wcag-22-check` | accessibility, a11y, WCAG, contrast, keyboard, focus, screen reader, forms, login, touch targets, design review |
 
 ## Tool notes
 - Connectors (Trello, Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
@@ -110,7 +111,12 @@ Each agent's skills are indexed in `.claude/agents/<agent>/skills/INDEX.md`. The
 - Changed an agent, a skill or a command in `.claude/`? Run `node tools/sync-ai-tools.cjs` (or `/wakil.sync-tools`).
 - Commands missing because the tool is open on a sub-folder (a project's code repo)? Run
   `node tools/sync-ai-tools.cjs --global` once: the commands are then installed for the user and work in any folder.
-- Never edit the generated files (`AGENTS.md`, `.agents/skills/`, `.cursor/commands/`, `.cursor/agents/`, `.codex/agents/`).
+- Approval gate (golden rules 4 and 10) – `tools/approval-gate.cjs` runs in every tool: Claude Code
+  (`.claude/settings.json`), Cursor (`.cursor/hooks.json`, before shell and MCP calls) and Codex (`.codex/hooks.json`
+  + `.codex/rules/wakil.rules`; trust the project and approve the hooks once with `/hooks`). A refusal or an approval
+  prompt is never worked around (no other tool, no script, no API call).
+- Never edit the generated files (`AGENTS.md`, `.agents/skills/`, `.cursor/commands/`, `.cursor/agents/`, `.codex/agents/`,
+  `.codex/rules/wakil.rules`).
 
 ---
 
@@ -143,10 +149,9 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 ```
 CLAUDE.md                        <- this file
 README.md  SETUP.md              <- overview / detailed manual setup
-.claude/agents/                  <- the 8 agents, one folder each (README.md explains skills)
-  <agent>/<agent>.md             <- the agent definition (role + hard rules)
-  <agent>/skills/INDEX.md        <- its skills catalog: category -> skill -> "use when" -> file
-  <agent>/skills/<category>/<skill>/SKILL.md   <- one skill (add your own from _templates/skill/)
+.claude/agents/                  <- the 8 agents, one folder each (README.md explains agents and skills)
+  <agent>/<agent>.md             <- the agent definition (role + hard rules, `skills:` = assigned skills)
+.claude/skills/<agent>-<skill>/SKILL.md   <- native Claude Code skills, one per method (template: .claude/templates/skill/)
 ecosystem/                       <- PRIVATE, git-ignored except _templates/
   _templates/                    <- shared skeletons: PROFILE, SKILLS, skill folder, news preferences, day files
   PROFILE.md                     <- who the owner is, goals, how to work with them
@@ -211,7 +216,7 @@ command, run `/wakil.sync-tools` and commit the generated files with the change.
 
 ## Entity consultants and assigned skills
 
-For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its `skills/` folder and `skills/ASSIGNMENTS.md`, using only references to existing shared skill files. Entity source material stays within the selected entity context.
+For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its own skills (`<agent>-*`) and the skills listed in its `skills:` frontmatter, using only skills that exist in `.claude/skills/`. Entity source material stays within the selected entity context.
 
 ## Commands
 The owner drives the work with slash commands (see COMMANDS.md). When a command is used, follow its file's
@@ -290,8 +295,9 @@ SKILLS USED: <category>/<skill>, ... | none matched (+ suggested new skill)
 ```
 
 ## Agent skills
-What differs between agents is their **skills** (`.claude/agents/<agent>/skills/`). Every agent reads its own
-`skills/INDEX.md` first, picks the skills that match the task from the prompt / brief, and follows them.
+What differs between agents is their **skills**: native Claude Code skills in `.claude/skills/<agent>-<skill>/`.
+Claude sees each skill's description and loads a skill only when needed (Skill tool). Every agent uses only its own
+(`<agent>-*`) and the ones in its `skills:` frontmatter, picks those that match the prompt / brief, and follows them.
 Priority: these golden rules > the client's RULES.md / BRAND.md > the agent's `.md` > its skills.
 Skills are shared in git: generic methods only, never client data. Details: `.claude/agents/README.md`.
 

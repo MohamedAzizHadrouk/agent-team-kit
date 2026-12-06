@@ -1,12 +1,13 @@
 {
   "generator": "tools/sync-ai-tools.cjs",
-  "generatedAt": "2026-12-06T11:18:58.928Z",
-  "sourceMtime": "2026-12-06T11:18:32.582Z",
+  "generatedAt": "2026-12-06T11:40:57.812Z",
+  "sourceMtime": "2026-12-06T11:28:27.344Z",
   "tools": {
     "claude": {
       "reads": [
         "CLAUDE.md",
         ".claude/agents",
+        ".claude/skills",
         ".claude/commands"
       ]
     },
@@ -15,14 +16,17 @@
         "AGENTS.md",
         ".cursor/commands",
         ".agents/skills",
-        ".cursor/agents"
+        ".cursor/agents",
+        ".cursor/hooks.json"
       ]
     },
     "codex": {
       "reads": [
         "AGENTS.md",
         ".agents/skills",
-        ".codex/agents"
+        ".codex/agents",
+        ".codex/hooks.json",
+        ".codex/rules"
       ]
     }
   },
@@ -97,6 +101,7 @@
     ".codex/agents/media.toml",
     ".codex/agents/news-curator.toml",
     ".codex/agents/ui-ux.toml",
+    ".codex/rules/wakil.rules",
     ".cursor/agents/brand.md",
     ".cursor/agents/fullstack-devops.md",
     ".cursor/agents/learning-coach.md",

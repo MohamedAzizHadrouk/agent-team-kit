@@ -27,10 +27,9 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem â
 ```
 CLAUDE.md                        <- this file
 README.md  SETUP.md              <- overview / detailed manual setup
-.claude/agents/                  <- the 8 agents, one folder each (README.md explains skills)
-  <agent>/<agent>.md             <- the agent definition (role + hard rules)
-  <agent>/skills/INDEX.md        <- its skills catalog: category -> skill -> "use when" -> file
-  <agent>/skills/<category>/<skill>/SKILL.md   <- one skill (add your own from _templates/skill/)
+.claude/agents/                  <- the 8 agents, one folder each (README.md explains agents and skills)
+  <agent>/<agent>.md             <- the agent definition (role + hard rules, `skills:` = assigned skills)
+.claude/skills/<agent>-<skill>/SKILL.md   <- native Claude Code skills, one per method (template: .claude/templates/skill/)
 ecosystem/                       <- PRIVATE, git-ignored except _templates/
   _templates/                    <- shared skeletons: PROFILE, SKILLS, skill folder, news preferences, day files
   PROFILE.md                     <- who the owner is, goals, how to work with them
@@ -95,7 +94,7 @@ command, run `/wakil.sync-tools` and commit the generated files with the change.
 
 ## Entity consultants and assigned skills
 
-For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its `skills/` folder and `skills/ASSIGNMENTS.md`, using only references to existing shared skill files. Entity source material stays within the selected entity context.
+For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its own skills (`<agent>-*`) and the skills listed in its `skills:` frontmatter, using only skills that exist in `.claude/skills/`. Entity source material stays within the selected entity context.
 
 ## Commands
 The owner drives the work with slash commands (see COMMANDS.md). When a command is used, follow its file's
@@ -174,7 +173,8 @@ SKILLS USED: <category>/<skill>, ... | none matched (+ suggested new skill)
 ```
 
 ## Agent skills
-What differs between agents is their **skills** (`.claude/agents/<agent>/skills/`). Every agent reads its own
-`skills/INDEX.md` first, picks the skills that match the task from the prompt / brief, and follows them.
+What differs between agents is their **skills**: native Claude Code skills in `.claude/skills/<agent>-<skill>/`.
+Claude sees each skill's description and loads a skill only when needed (Skill tool). Every agent uses only its own
+(`<agent>-*`) and the ones in its `skills:` frontmatter, picks those that match the prompt / brief, and follows them.
 Priority: these golden rules > the client's RULES.md / BRAND.md > the agent's `.md` > its skills.
 Skills are shared in git: generic methods only, never client data. Details: `.claude/agents/README.md`.
