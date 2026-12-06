@@ -33,7 +33,7 @@ The ways to get work done – pick by how much tracking you want:
 |---|---|---|---|
 | `<entity-slug>` | no | slug from `entities/`, or `personal` (owner's personal projects / ecosystem) | focus (`entities/.focus.md`); no focus → ask |
 | `[project]` | no | a folder under the entity's `projects/`, or `none` | focus project, else `none` |
-| `--agent` | no | `auto` · `brand` · `ui-ux` · `fullstack-devops` · `marketing` · `media` · `learning-coach` · `news-curator` · `manager` (the manager does it itself) | `auto` |
+| `--agent` | no | `auto` · `brand` · `ui-ux` · `fullstack-devops` · `marketing` · `media` · `learning-coach` · `news-curator` · `advisor` · `manager` (the manager does it itself) | `auto` |
 | `<request>` | yes | free text: what to do, constraints, files or links | – |
 
 The first word is an entity only if it matches a folder in `entities/` (or is `personal`); the next one is a project
@@ -51,7 +51,7 @@ only if it matches a folder under that entity's `projects/` (or is `none`). Ever
    - `--agent <name>` → that agent, even if another would fit better (say so in one line if it is a poor fit).
    - `auto` → pick from the request, the same way as a task title prefix: design/UI → `ui-ux`, code/deploy → `fullstack-devops`,
      social/SEO/copy → `marketing`, visuals/video → `media`, positioning/naming/identity → `brand`, learning → `learning-coach`,
-     news → `news-curator`; several fields → the manager splits the request and briefs each agent in turn;
+     news → `news-curator`, "help me choose / advise me" → `advisor` (suggestions only); several fields → the manager splits the request and briefs each agent in turn;
      small or organisational request → the manager does it itself.
 3. Missing context the agent needs (golden rule 2) → ask first: max 5 questions, each with a suggested default.
 4. Brief the agent (manager.md › Execution modes) with first lines:

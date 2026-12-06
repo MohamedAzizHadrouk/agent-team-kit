@@ -22,14 +22,16 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 | brand | .claude/agents/brand/brand.md | Brand strategy, positioning, architecture, naming, voice, visual identity direction, guidelines, brand reviews |
 | learning-coach | .claude/agents/learning-coach/learning-coach.md | Personal: learning roadmaps, real resources, practice projects, progress reviews |
 | news-curator | .claude/agents/news-curator/news-curator.md | Personal: daily news + trends from the owner's preferences, always with sources |
+| advisor | .claude/agents/advisor/advisor.md | Read-only thinking partner: analyses choices and the owner's situation, gives suggestions – never decides |
 
 ## Folder map
 ```
 CLAUDE.md                        <- this file
 README.md  SETUP.md              <- overview / detailed manual setup
-.claude/agents/                  <- the 8 agents, one folder each (README.md explains agents and skills)
-  <agent>/<agent>.md             <- the agent definition (role + hard rules, `skills:` = assigned skills)
-.claude/skills/<agent>-<skill>/SKILL.md   <- native Claude Code skills, one per method (template: .claude/templates/skill/)
+.claude/agents/                  <- the 9 agents, one folder each (README.md explains agents and skills)
+  <agent>/<agent>.md             <- agent definition (template .claude/templates/agent/AGENT.md; `skills:` block list = preloaded)
+.claude/skills/<agent>-<skill>/  <- native Claude Code skills, one folder per method (template: .claude/templates/skill/):
+  SKILL.md (required, < 500 lines) · references/ (checklists, sources) · assets/output-template.md · scripts/ (optional)
 ecosystem/                       <- PRIVATE, git-ignored except _templates/
   _templates/                    <- shared skeletons: PROFILE, SKILLS, skill folder, news preferences, day files
   PROFILE.md                     <- who the owner is, goals, how to work with them
@@ -170,7 +172,8 @@ HOW TO VERIFY: steps the reviewer can follow
 ASSUMPTIONS: ...
 OPEN QUESTIONS: ... (with suggested defaults)
 RISKS / APPROVAL NEEDED: ...
-SKILLS USED: <category>/<skill>, ... | none matched (+ suggested new skill)
+SKILLS USED: <skill>, ... | none matched (+ suggested new skill)
+NEXT AGENT / ACTION: <agent or owner> – <what next>
 ```
 
 ## Agent skills
@@ -179,3 +182,6 @@ Claude sees each skill's description and loads a skill only when needed (Skill t
 (`<agent>-*`) and the ones in its `skills:` frontmatter, picks those that match the prompt / brief, and follows them.
 Priority: these golden rules > the client's RULES.md / BRAND.md > the agent's `.md` > its skills.
 Skills are shared in git: generic methods only, never client data. Details: `.claude/agents/README.md`.
+Every skill and agent follows its template (`.claude/templates/skill/`, `.claude/templates/agent/AGENT.md`); add or change
+them with `/wakil.new-skill`, `/wakil.new-agent`, `/wakil.modify`, `/wakil.assign-skill`, `/wakil.chat-to-skill`.
+The return format above also ends with `NEXT AGENT / ACTION: <agent or owner> – <what next>`.

@@ -40,10 +40,18 @@ function frontmatter(src) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n?/)
   const fm = {}
   if (!m) return { fm, body: src }
+  let listKey = null // a top-level "key:" with no value followed by "  - item" lines = YAML block list (agents' skills:)
   for (const line of m[1].split('\n')) {
+    const item = line.match(/^\s*-\s+(.*)$/)
+    if (item && listKey) {
+      if (!Array.isArray(fm[listKey])) fm[listKey] = []
+      fm[listKey].push(item[1].trim().replace(/^["']|["']$/g, ''))
+      continue
+    }
     // top-level "key: value", and one level of nesting (skills keep agent/category/… under "metadata:")
     const kv = line.match(/^(\s*)([A-Za-z0-9_-]+)\s*:\s*(.*)$/)
     if (!kv) continue
+    listKey = !kv[1] && !kv[3].trim() ? kv[2].toLowerCase() : null
     const key = kv[2].toLowerCase()
     const raw = kv[3].trim()
     let value = raw.replace(/^["']|["']$/g, '')
@@ -53,6 +61,8 @@ function frontmatter(src) {
   }
   return { fm, body: src.slice(m[0].length) }
 }
+// "skills:" as a block list (array) or the older inline form "[a, b]"
+const listOf = (v) => (Array.isArray(v) ? v : String(v || '').replace(/^\[|\]$/g, '').split(',')).map((x) => x.trim()).filter(Boolean)
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out
@@ -86,7 +96,7 @@ const agents = fs.existsSync(P('.claude/agents'))
         const file = P('.claude/agents', d.name, `${d.name}.md`)
         sources.push(file)
         const { fm, body } = frontmatter(read(file))
-        return { id: d.name, name: fm.name || d.name, description: fm.description || '', model: fm.model || 'inherit', file: rel(file), body, skills: [] }
+        return { id: d.name, name: fm.name || d.name, description: fm.description || '', model: fm.model || 'inherit', file: rel(file), body, skills: [], assigned: listOf(fm.skills) }
       })
   : []
 
@@ -110,6 +120,16 @@ const allSkills = (fs.existsSync(skillsRoot) ? fs.readdirSync(skillsRoot, { with
     const checked = Date.parse(s.fm['last-checked'] || '')
     if (s.fm['last-checked'] && !Number.isNaN(checked) && Date.now() - checked > SIX_MONTHS)
       warnings.push(`${where}: last-checked ${s.fm['last-checked']} is older than 6 months – re-check its facts`)
+    // skill template (.claude/templates/skill/): license, metadata.version, the six sections, < 500 lines
+    if (!s.fm.license) warnings.push(`${where}: no license (template: license: MIT)`)
+    if (!s.fm.version) warnings.push(`${where}: no metadata.version (template: version: "1.0")`)
+    const lines = read(f).split('\n').length
+    if (lines > 500) warnings.push(`${where}: ${lines} lines – keep SKILL.md under 500, move checklists to references/`)
+    const missing = ['Purpose', 'When to Use', 'Inputs & Prerequisites', 'Step-by-Step Workflow', 'Guardrails & Constraints', 'Output Format']
+      .filter((h) => !new RegExp(`^## ${h.replace(/[&]/g, '\\$&')}\\s*$`, 'm').test(s.body))
+    if (missing.length) warnings.push(`${where}: missing template section(s): ${missing.join(', ')}`)
+    for (const ref of new Set([...s.body.matchAll(/`((?:references|assets|scripts)\/[^`*<>\s]+)`/g)].map((x) => x[1])))
+      if (!fs.existsSync(path.join(path.dirname(f), ref))) warnings.push(`${where}: refers to ${ref}, which does not exist`)
     return {
       agent,
       id: agent && d.name.startsWith(`${agent}-`) ? d.name.slice(agent.length + 1) : d.name,
@@ -119,6 +139,8 @@ const allSkills = (fs.existsSync(skillsRoot) ? fs.readdirSync(skillsRoot, { with
       useWhen: s.fm['use-when'] || '',
       inputs: s.fm.inputs || '',
       output: s.fm.output || '',
+      license: s.fm.license || '',
+      version: s.fm.version || '',
       title: (s.body.match(/^#\s+(.+)$/m) || [])[1] || d.name,
       dir: path.dirname(f),
       file: where,
@@ -128,8 +150,13 @@ const allSkills = (fs.existsSync(skillsRoot) ? fs.readdirSync(skillsRoot, { with
 for (const s of allSkills) agents.find((a) => a.id === s.agent)?.skills.push(s)
 // skills: [..] assigned in an agent's frontmatter must exist
 for (const a of agents) {
-  const listed = (frontmatter(read(P(a.file))).fm.skills || '').replace(/^\[|\]$/g, '').split(',').map((x) => x.trim()).filter(Boolean)
-  for (const n of listed) if (!allSkills.some((s) => s.name === n)) warnings.push(`${a.file}: skills: lists "${n}", which does not exist in .claude/skills/`)
+  const { fm } = frontmatter(read(P(a.file)))
+  if (fm.skills && !Array.isArray(fm.skills)) warnings.push(`${a.file}: skills: should be a block list ("  - <skill>" per line), as in .claude/templates/agent/AGENT.md`)
+  const sections = ['# Role & Persona', '## Scope & Permissions', '## Startup & Context Protocol', '## Step-by-Step Workflow', '## Guardrails & Constraints', '## Output & Handoff Format']
+  const absent = sections.filter((h) => !a.body.split('\n').some((l) => l.trim() === h))
+  if (absent.length) warnings.push(`${a.file}: missing template section(s): ${absent.join(', ')}`)
+  if (fm.tools && !/\bSkill\b/.test(fm.tools)) warnings.push(`${a.file}: tools: has no Skill – the agent cannot load its skills`)
+  for (const n of a.assigned) if (!allSkills.some((s) => s.name === n)) warnings.push(`${a.file}: skills: lists "${n}", which does not exist in .claude/skills/`)
 }
 sources.push(P('CLAUDE.md'))
 const claudeMd = read(P('CLAUDE.md'))
@@ -281,8 +308,10 @@ for (const s of allSkills) {
     `---
 name: ${s.name}
 description: ${yamlStr(desc)}
+license: ${s.license || 'MIT'}
 metadata:
   source: ${yamlStr(s.file)}
+  version: ${yamlStr(s.version || '1.0')}
   agent: ${yamlStr(s.agent)}
   category: ${yamlStr(s.category)}
 ---
@@ -304,7 +333,9 @@ const agentFooter = (a) => `
 
 ---
 Your skills: the Agent Skills \`.agents/skills/${a.id}-*\` (source \`.claude/skills/${a.id}-*\`) – use those whose
-"Use when" matches the brief and follow them. Shared rules: \`AGENTS.md\` / \`CLAUDE.md\`.`
+description matches the brief and follow them${a.assigned.length ? `. Assigned to you (load them first): ${a.assigned.map((n) => `\`${n}\``).join(', ')}` : ''}.
+A skill folder may hold \`references/\` (read when a step needs it) and \`assets/output-template.md\` (your result layout).
+Shared rules: \`AGENTS.md\` / \`CLAUDE.md\`.`
 for (const a of specialists) {
   write(
     `.cursor/agents/${a.id}.md`,

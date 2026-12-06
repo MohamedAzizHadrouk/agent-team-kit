@@ -31,8 +31,9 @@ continue with `/wakil.setup --resume`. Manual, step-by-step version: [SETUP.md](
 CLAUDE.md               shared rules for every agent (read first)
 COMMANDS.md             catalog of all slash commands
 SETUP.md                detailed manual setup
-.claude/agents/         one folder per agent: <agent>.md + skills/ (INDEX.md + one folder per skill)
-                        manager (main) + brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator
+.claude/agents/         one folder per agent: <agent>/<agent>.md (template: .claude/templates/agent/AGENT.md)
+                        manager (main) + brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator, advisor
+.claude/skills/         one folder per skill: SKILL.md + references/ + assets/ (+ scripts/) – template: .claude/templates/skill/
 .claude/commands/       one file per slash command
 ecosystem/_templates/   skeletons for your personal ecosystem (shared)
 entities/_templates/     skeletons for entities (organisation, individual), task + plan files, email templates (shared)
@@ -63,6 +64,7 @@ entities/registry.md                 list of entities (slug, type, status)
 | News | `/wakil.news-preferences` · `/wakil.news` · `/wakil.todo` |
 | Personal brand | `/wakil.brand --setup` · `/wakil.brand --add-channel <name>` · `/wakil.brand --ideas` · `/wakil.brand --plan` · `/wakil.brand --draft <channel> <topic>` |
 | Entities | `/wakil.add-entity` · `/wakil.focus` · `/wakil.new-task` · `/wakil.plan` · `/wakil.task` · `/wakil.process` · `/wakil.overview` · `/wakil.reply` |
+| Agents & skills | `/wakil.agent` · `/wakil.use-skill` · `/wakil.agent-skill` · `/wakil.advise` · `/wakil.new-agent` · `/wakil.new-skill` · `/wakil.modify` · `/wakil.assign-skill` · `/wakil.chat-to-skill` |
 | Maintenance | `/wakil.schedule-local` · `/wakil.check-privacy` · `/wakil.new-command` · `/wakil.sync-tools` |
 
 Full list with arguments: [COMMANDS.md](COMMANDS.md).
@@ -79,6 +81,9 @@ Full list with arguments: [COMMANDS.md](COMMANDS.md).
 
 ## How the agents work
 - **manager** is the main agent: it talks to you, keeps the context, delegates and checks every result.
+- **advisor** helps you choose and reflect: it analyses options or your own goals and gives suggestions – you decide (`/wakil.advise`).
+- Call any agent yourself (`/wakil.agent ui-ux …`), restrict a task to chosen skills (`/wakil.use-skill …`), and grow
+  the team: `/wakil.new-agent`, `/wakil.new-skill`, `/wakil.chat-to-skill` (turns a good conversation into a skill).
 - Specialists never talk to you directly and never see other clients' or your personal data unless the brief needs it.
 - Nothing is sent, published, bought, deployed or deleted without your approval. Emails are drafts you send yourself.
 - No invented facts: resources, news and trends always come with real sources.

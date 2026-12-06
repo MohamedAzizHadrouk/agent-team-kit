@@ -43,6 +43,10 @@ Wakil Desktop; you approve and close them.
 |---|---|---|---|
 | `/wakil.do` | `[<entity-slug\|personal> [project\|none]] [--agent <agent\|auto>] <request>` | Runs the request **now** with the chosen agent (or the best fit); result in the chat | ❌ |
 | *(plain request)* | – | Same as `/wakil.do` with `--agent auto` | – |
+| `/wakil.agent` | `<agent> [<entity-slug\|personal> [project\|none]] <task>` | Call one agent by name to do the task now (with its own skills) | ❌ |
+| `/wakil.use-skill` | `<skill[,skill…]> [<entity-slug\|personal> [project\|none]] <task>` | Run the task with **only** the named skill(s) | ❌ |
+| `/wakil.agent-skill` | `<agent> <skill[,skill…]> [<entity-slug\|personal> [project\|none]] <task>` | An agent + skills you choose (its own or another agent's) for one task | ❌ |
+| `/wakil.advise` | `[<entity-slug\|personal>] <question>` | The `advisor` analyses a choice or your situation and suggests – it never decides | ❌ |
 
 ### 2 · Track it (task files – project Kanban in Wakil Desktop)
 | Command | Arguments | What it does | Schedulable |
@@ -69,6 +73,15 @@ Wakil Desktop; you approve and close them.
 | `/wakil.update-context` | `<entity-slug> <information>` | Save new info in the right file with a dated log entry | ❌ |
 | `/wakil.consult` | `<entity-slug> <question>` | Ask an entity’s consultant and retain confirmed context | ❌ |
 
+
+## Agents & skills (`.claude/agents/`, `.claude/skills/` – templates in `.claude/templates/`)
+| Command | Arguments | What it does | Schedulable |
+|---|---|---|---|
+| `/wakil.new-agent` | `<agent-name> <role…>` | Add an agent from the agent template (tools, skills, scope, handoff) | ❌ |
+| `/wakil.new-skill` | `<agent> <skill-slug> <purpose> [--preload]` | Add a skill folder (SKILL.md + references/ + assets/ + scripts/) from the skill template | ❌ |
+| `/wakil.modify` | `<agent\|skill> <name> <change>` | Change an agent or a skill, keeping its template structure and version | ❌ |
+| `/wakil.assign-skill` | `<agent> add\|remove <skill[,skill…]>` | Add or remove skills on an agent (`skills:` list, preloaded) | ❌ |
+| `/wakil.chat-to-skill` | `<agent> [skill-slug] [--preload]` | Turn this conversation's method into a generic skill and assign it | ❌ |
 
 ## Setup & maintenance
 | Command | Arguments | What it does | Schedulable |

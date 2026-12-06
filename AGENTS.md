@@ -20,7 +20,12 @@ The user may type a command in any of these forms – they all mean the same thi
 | `/wakil.add-people` | `/wakil.add-people` or `/wakil-add-people` | `$wakil-add-people` | Add or update people in a client's PEOPLE.md (work contacts only) |
 | `/wakil.add-resource` | `/wakil.add-resource` or `/wakil-add-resource` | `$wakil-add-resource` | Add a book, course or resource (article, video, tool, community) to one of your skills |
 | `/wakil.add-team` | `/wakil.add-team` or `/wakil-add-team` | `$wakil-add-team` | Add a team to a managed department – TEAM.md, ORG.md and DEPARTMENT.md updated |
+| `/wakil.advise` | `/wakil.advise` or `/wakil-advise` | `$wakil-advise` | Ask the advisor to analyse a choice or your situation and give suggestions – it never decides for you |
+| `/wakil.agent-skill` | `/wakil.agent-skill` or `/wakil-agent-skill` | `$wakil-agent-skill` | Call an agent with a chosen set of skills for one task (agent + skills, direct mode) |
+| `/wakil.agent` | `/wakil.agent` or `/wakil-agent` | `$wakil-agent` | Call one agent by name to do a task now (direct mode) – it uses its own skills; no task file |
+| `/wakil.assign-skill` | `/wakil.assign-skill` or `/wakil-assign-skill` | `$wakil-assign-skill` | Add or remove a skill on an agent (its skills: list – preloaded when the agent starts) |
 | `/wakil.brand` | `/wakil.brand` or `/wakil-brand` | `$wakil-brand` | Build and run your personal brand – strategy, one folder per channel (Instagram, TikTok, LinkedIn…) with its content, ideas, plans and post drafts (ecosystem/brand/) |
+| `/wakil.chat-to-skill` | `/wakil.chat-to-skill` or `/wakil-chat-to-skill` | `$wakil-chat-to-skill` | Turn the method of this conversation into a reusable skill (generic, no client data) and assign it to an agent |
 | `/wakil.check-privacy` | `/wakil.check-privacy` or `/wakil-check-privacy` | `$wakil-check-privacy` | Check that no client data, people or emails would be committed or pushed to git |
 | `/wakil.consult` | `/wakil.consult` or `/wakil-consult` | `$wakil-consult` | Ask an entity's private consultant a question and retain useful confirmed context |
 | `/wakil.do` | `/wakil.do` or `/wakil-do` | `$wakil-do` | Run a request now with an agent (direct mode) – choose the agent with --agent or let the manager pick – no plan, no task file |
@@ -28,8 +33,11 @@ The user may type a command in any of these forms – they all mean the same thi
 | `/wakil.learn` | `/wakil.learn` or `/wakil-learn` | `$wakil-learn` | I want to learn X" – create the skill folder, set level and goal, propose a roadmap with real resources and a first practice project |
 | `/wakil.list-commands` | `/wakil.list-commands` or `/wakil-list-commands` | `$wakil-list-commands` | Show all available commands with their arguments and examples (COMMANDS.md) |
 | `/wakil.locks` | `/wakil.locks` or `/wakil-locks` | `$wakil-locks` | File locks – see which agent is editing which file, release a lock, or take one by hand (Codex, manual work) so two agents never edit the same file |
+| `/wakil.modify` | `/wakil.modify` or `/wakil-modify` | `$wakil-modify` | Modify an agent or a skill (role, rules, tools, triggers, steps, references) and keep it aligned with its template |
+| `/wakil.new-agent` | `/wakil.new-agent` or `/wakil-new-agent` | `$wakil-new-agent` | Add a new agent from the agent template (role, scope, startup protocol, workflow, guardrails, handoff, tools, skills) |
 | `/wakil.new-command` | `/wakil.new-command` or `/wakil-new-command` | `$wakil-new-command` | Create a new command file from the standard layout and add it to COMMANDS.md |
 | `/wakil.new-project` | `/wakil.new-project` or `/wakil-new-project` | `$wakil-new-project` | Create a new project for a client (PROJECT.md + its task board in Wakil Desktop) |
+| `/wakil.new-skill` | `/wakil.new-skill` or `/wakil-new-skill` | `$wakil-new-skill` | Add a skill to an agent from the skill template (folder with SKILL.md, references/, assets/, scripts/) |
 | `/wakil.new-task` | `/wakil.new-task` or `/wakil-new-task` | `$wakil-new-task` | Draft a complete task file in Proposed (team, executor, assignee, reviewers, criteria) – shown in the Wakil Desktop Kanban |
 | `/wakil.news-preferences` | `/wakil.news-preferences` or `/wakil-news-preferences` | `$wakil-news-preferences` | Interview or update your news and trend preferences (news/PREFERENCES.md) used by /wakil.news |
 | `/wakil.news` | `/wakil.news` or `/wakil-news` | `$wakil-news` | Build the day's folder news/YYYY/MM/DD with NEWS.md, TRENDS.md and TODO.md, following your preferences |
@@ -49,6 +57,7 @@ The user may type a command in any of these forms – they all mean the same thi
 | `/wakil.task` | `/wakil.task` or `/wakil-task` | `$wakil-task` | Show, move or annotate task files (tasks/) – the board shown as a Kanban in Wakil Desktop |
 | `/wakil.todo` | `/wakil.todo` or `/wakil-todo` | `$wakil-todo` | Show, add or tick today's to-do items (news/YYYY/MM/DD/TODO.md) |
 | `/wakil.update-context` | `/wakil.update-context` or `/wakil-update-context` | `$wakil-update-context` | Save new information about a client into the right context file, with a dated log entry |
+| `/wakil.use-skill` | `/wakil.use-skill` or `/wakil-use-skill` | `$wakil-use-skill` | Run a task with ONLY the skill(s) you name – no other skill is used |
 
 How to run one (any tool): open `.claude/commands/<name>.md` (e.g. `/wakil.news` → `.claude/commands/wakil.news.md`),
 treat the text the user wrote after the command as **the arguments** (`$ARGUMENTS` in the file), and follow its
@@ -60,7 +69,8 @@ In Codex, commands are skills: type `$wakil-x` (or pick it in `/skills`). If the
 ## Agents (specialists)
 | Agent | Definition (source) | Cursor / Codex | Skills |
 |---|---|---|---|
-| brand | `.claude/agents/brand/brand.md` | `.cursor/agents/brand.md` · `.codex/agents/brand.toml` | 2 |
+| advisor | `.claude/agents/advisor/advisor.md` | `.cursor/agents/advisor.md` · `.codex/agents/advisor.toml` | 2 |
+| brand | `.claude/agents/brand/brand.md` | `.cursor/agents/brand.md` · `.codex/agents/brand.toml` | 3 |
 | fullstack-devops | `.claude/agents/fullstack-devops/fullstack-devops.md` | `.cursor/agents/fullstack-devops.md` · `.codex/agents/fullstack-devops.toml` | 3 |
 | learning-coach | `.claude/agents/learning-coach/learning-coach.md` | `.cursor/agents/learning-coach.md` · `.codex/agents/learning-coach.toml` | 2 |
 | manager | `.claude/agents/manager/manager.md` | main agent (you) | 11 |
@@ -83,7 +93,8 @@ matches the task; the manager's skills hold its procedures (operating loop, revi
 
 | Agent | Skills |
 |---|---|
-| brand | `brand-knockout-check` · `brand-positioning-statement` |
+| advisor | `advisor-option-analysis` · `advisor-self-reflection` |
+| brand | `brand-identity-playbooks` · `brand-knockout-check` · `brand-positioning-statement` |
 | fullstack-devops | `fullstack-devops-core-web-vitals` · `fullstack-devops-owasp-top10-review` · `fullstack-devops-pre-deploy-checklist` |
 | learning-coach | `learning-coach-evidence-based-learning` · `learning-coach-resource-vetting` |
 | manager | `manager-checkpoints` · `manager-deliverable-review` · `manager-email-drafts` · `manager-human-task-flow` · `manager-manage-entities` · `manager-personal-ecosystem` · `manager-process-tasks` · `manager-readiness-check` · `manager-review-flow` · `manager-task-files` · `manager-write-brief` |
@@ -131,14 +142,16 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 | brand | .claude/agents/brand/brand.md | Brand strategy, positioning, architecture, naming, voice, visual identity direction, guidelines, brand reviews |
 | learning-coach | .claude/agents/learning-coach/learning-coach.md | Personal: learning roadmaps, real resources, practice projects, progress reviews |
 | news-curator | .claude/agents/news-curator/news-curator.md | Personal: daily news + trends from the owner's preferences, always with sources |
+| advisor | .claude/agents/advisor/advisor.md | Read-only thinking partner: analyses choices and the owner's situation, gives suggestions – never decides |
 
 ## Folder map
 ```
 CLAUDE.md                        <- this file
 README.md  SETUP.md              <- overview / detailed manual setup
-.claude/agents/                  <- the 8 agents, one folder each (README.md explains agents and skills)
-  <agent>/<agent>.md             <- the agent definition (role + hard rules, `skills:` = assigned skills)
-.claude/skills/<agent>-<skill>/SKILL.md   <- native Claude Code skills, one per method (template: .claude/templates/skill/)
+.claude/agents/                  <- the 9 agents, one folder each (README.md explains agents and skills)
+  <agent>/<agent>.md             <- agent definition (template .claude/templates/agent/AGENT.md; `skills:` block list = preloaded)
+.claude/skills/<agent>-<skill>/  <- native Claude Code skills, one folder per method (template: .claude/templates/skill/):
+  SKILL.md (required, < 500 lines) · references/ (checklists, sources) · assets/output-template.md · scripts/ (optional)
 ecosystem/                       <- PRIVATE, git-ignored except _templates/
   _templates/                    <- shared skeletons: PROFILE, SKILLS, skill folder, news preferences, day files
   PROFILE.md                     <- who the owner is, goals, how to work with them
@@ -279,7 +292,8 @@ HOW TO VERIFY: steps the reviewer can follow
 ASSUMPTIONS: ...
 OPEN QUESTIONS: ... (with suggested defaults)
 RISKS / APPROVAL NEEDED: ...
-SKILLS USED: <category>/<skill>, ... | none matched (+ suggested new skill)
+SKILLS USED: <skill>, ... | none matched (+ suggested new skill)
+NEXT AGENT / ACTION: <agent or owner> – <what next>
 ```
 
 ## Agent skills
@@ -288,4 +302,7 @@ Claude sees each skill's description and loads a skill only when needed (Skill t
 (`<agent>-*`) and the ones in its `skills:` frontmatter, picks those that match the prompt / brief, and follows them.
 Priority: these golden rules > the client's RULES.md / BRAND.md > the agent's `.md` > its skills.
 Skills are shared in git: generic methods only, never client data. Details: `.claude/agents/README.md`.
+Every skill and agent follows its template (`.claude/templates/skill/`, `.claude/templates/agent/AGENT.md`); add or change
+them with `/wakil.new-skill`, `/wakil.new-agent`, `/wakil.modify`, `/wakil.assign-skill`, `/wakil.chat-to-skill`.
+The return format above also ends with `NEXT AGENT / ACTION: <agent or owner> – <what next>`.
 

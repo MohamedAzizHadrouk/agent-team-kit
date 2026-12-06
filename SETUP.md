@@ -5,7 +5,7 @@
 > This file is the detailed manual version.
 
 ## What this kit contains
-- CLAUDE.md (shared rules), the 8 agents and their skills, the personal ecosystem skeleton (`ecosystem/_templates/`),
+- CLAUDE.md (shared rules), the 9 agents and their skills (with templates to add your own), the personal ecosystem skeleton (`ecosystem/_templates/`),
   the entity system: `entities/_templates/` with an **organization** (company, association, club) and an
   **individual** skeleton folder (ENTITY, POSITION, RULES, BRAND, ORG, PEOPLE, departments, teams, projects,
   documents), the task and plan file formats, email templates, onboarding questionnaires, registry example.
@@ -32,7 +32,7 @@ Use `/mcp` inside Claude Code (or the plugin marketplace) to add the Figma and G
 The agents work without them but will be limited (no Figma files, no pull requests).
 
 ### 3. Check that the agents are loaded
-Inside Claude Code type `/agents`. You should see: manager, brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator.
+Inside Claude Code type `/agents`. You should see: manager, brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator, advisor.
 
 ### 4. Your private registry and email drafts
 - Copy `entities/_templates/registry.example.md` to `entities/registry.md` (git-ignored) – or let the Manager do it.
