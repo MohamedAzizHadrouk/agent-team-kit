@@ -24,7 +24,7 @@ Updated: <YYYY-MM-DD>
 - Budget authority: none | up to … | TODO
 
 ## How the agents help me here
-- Manage tasks of my teams (Command Center + team boards): yes / no
+- Manage tasks of my teams (task files + email drafts to the people): yes / no
 - Prepare deliverables (design, dev, marketing, media): yes / no
 - Prepare notification / review emails for people I select: yes / no (drafts only – I send them)
 - Other: TODO

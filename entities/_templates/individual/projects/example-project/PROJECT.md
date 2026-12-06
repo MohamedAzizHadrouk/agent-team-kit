@@ -5,7 +5,7 @@ Slug: <project-slug>
 Type of project: portfolio | personal site | branding | social presence | web app | other
 Status: planning | active | paused | done
 Created: <YYYY-MM-DD>
-Trello: `<Person> – <Project>` board
+Tasks: `tasks/T-NNN-*.md` in this folder (Kanban in Wakil Desktop) · plans: `plans/`
 
 ## Goal & scope
 - Goal: TODO

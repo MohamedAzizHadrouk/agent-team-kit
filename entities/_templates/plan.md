@@ -4,13 +4,12 @@ title: "Short name of the plan"
 entity: entity-slug
 project: project-slug
 status: proposed
-sync: local
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tasks: T-001, T-002, T-003
 ---
 # PLAN: Short name of the plan
-<!-- Written by /wakil.plan (sync: local – never on Trello) or /wakil.plan.trello (sync: trello – one card per task).
+<!-- Written by /wakil.plan (or /wakil.plan-project).
      Path: entities/<entity>/projects/<project>/plans/PLAN-YYYY-MM-DD-<slug>.md  (no project → entities/<entity>/plans/)
      status: proposed (waiting for the owner) | approved | in-progress | done | cancelled
      Each task of the plan is a file in ../tasks/ with `plan: <this id>`, `phase`, `order`, `depends`.

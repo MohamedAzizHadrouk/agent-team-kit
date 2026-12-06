@@ -20,12 +20,12 @@ In the questions, "departments" means departments (company), committees / poles 
 
 ## C. Organisation (→ ORG.md, departments/, teams/)
 9. Which departments (committees, sections) exist? For each: what it does and who leads it.
-10. Which ones do YOU manage (only those get Trello team boards and tasks)?
+10. Which ones do YOU manage (only those get teams and tasks)?
 11. In each managed one: which teams, their responsibility and their lead?
 
 ## D. People (→ PEOPLE.md – work / role contacts only)
 12. Who should be known (to be assignee or reviewer)? Name, role, department, team, work email.
-13. Will anyone be invited to Trello team boards, or is everyone notified by email? (Free plan: ~10 collaborators.)
+13. In which language should each of them be emailed (task assigned, review request…)?
 
 ## E. Rules (→ RULES.md)
 14. Who approves what (besides you)? Expected turnaround?
@@ -68,9 +68,5 @@ In the questions, "departments" means departments (company), committees / poles 
 - Copy `entities/_templates/organization/` to `entities/<slug>/` (rename the `example-…` folders), set
   `Type: company | association | club` in ENTITY.md (one value), delete the section that does not apply,
   and fill only what was said.
-- Create the boards (see board-spec.md): `<Organisation> – Command Center` + one `<Organisation> – <Team>` per team
-  of a managed department – or register the boards the owner copied from the Trello templates.
-- Add one registry row per board to `entities/registry.md` (create it from `registry.example.md` if missing).
-- Tell the owner the manual Trello steps: labels (`team : …`, `project : …`), Butler rules (if anyone is invited),
-  invitations (only if chosen), never invite staff, members or volunteers to the Command Center.
+- Add the entity row to `entities/registry.md` (create it from `registry.example.md` if missing).
 - Summarize to the owner what is filled and what is still TODO, and ask the missing items.

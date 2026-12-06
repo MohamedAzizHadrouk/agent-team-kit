@@ -14,7 +14,7 @@ metadata:
 
 # /wakil.resume – Pick up where I stopped
 
-Act as the **manager** (`.claude/agents/manager/manager.md`, section "Checkpoints"). Arguments: the text the user wrote after the command
+Act as the **manager** (`.claude/agents/manager/manager.md`, skill `manager-checkpoints`). Arguments: the text the user wrote after the command
 
 ## Purpose
 Tell the owner, in one short screen, **where they stopped last time** and **what the next step is**: in general
@@ -36,14 +36,14 @@ departments of the focused client. A name that matches more than one → ask whi
 ## Preconditions
 - For a client: the client is in `entities/registry.md`. For a skill: resolve category/slug or the unique slug in either category or the legacy root. Ask when the slug is ambiguous.
 
-## Where checkpoints live (see manager.md › Checkpoints)
+## Where checkpoints live (see skill `manager-checkpoints`)
 - Client work → `entities/<entity-slug>/.resume.md` (one section per scope: `client`, `project:<p>`, `team:<t>`, `department:<d>`).
 - Personal work → `ecosystem/.resume.md` (one section per scope: `skill:<s>`, `news`, `todo`, `setup`, `profile`).
 - Pointers for the general resume, slugs and dates only → `entities/.last.md` and `ecosystem/.last.md`.
 
 ## Steps
 1. **`--save`** → work out the scope (argument, else the focus, else the last command's context; unclear → ask),
-   write / update that scope's checkpoint (format in manager.md › Checkpoints) with the note, update the matching
+   write / update that scope's checkpoint (format in skill `manager-checkpoints`) with the note, update the matching
    `.last.md` pointer, confirm in one line. Stop.
 2. **`--list`** → read only the two `.last.md` pointers and the `.resume.md` section headers + "Next" lines
    (no other client files); show a numbered list, newest first, max 10, client and personal clearly separated;
@@ -52,20 +52,19 @@ departments of the focused client. A name that matches more than one → ask whi
    scope. Neither exists → say so and fall back to `--list`-style options (focus, today's TODO, active skills).
 4. **Load ONLY that scope** (golden rule 1 – one client at a time; personal and client data never mixed):
    - client scope: its `.resume.md` section, then ENTITY.md, POSITION.md, RULES.md and the PROJECT.md / TEAM.md /
-     DEPARTMENT.md of the scope, plus the Command Center (and that team's board) read-only on Trello, filtered
-     like `/wakil.overview`;
+     DEPARTMENT.md of the scope, plus the scope's task files (read-only), filtered like `/wakil.overview`;
    - skill scope: its `.resume.md` section, SKILL.md (Roadmap + Progress log), the open `projects/*/PROJECT.md`;
    - news / todo: today's (or the latest) `news/YYYY/MM/DD/TODO.md`, open items carried over;
    - setup / profile: `SETUP-STATUS.md` / PROFILE.md TODO fields.
 5. **No checkpoint for that scope** → rebuild it from what exists, and say "reconstructed": the newest entries of
-   the Decisions log / Progress log / Log, the newest Trello card activity, and open TODO items. Never invent.
-6. **Check what changed since the checkpoint**: new Trello comments / card moves, replies, new files – and whether
-   the checkpoint's "Next" step is still valid (card moved, done, blocked). Flag anything stale.
+   the Decisions log / Progress log / Log, the newest task Status log lines, and open TODO items. Never invent.
+6. **Check what changed since the checkpoint**: task status changes (`updated:` after the checkpoint), replies, new
+   files – and whether the checkpoint's "Next" step is still valid (task moved, done, blocked). Flag anything stale.
 7. Client scope and no `--no-focus` → set the focus (`entities/.focus.md`, as `/wakil.focus` does) to that scope.
 8. Print the Output. Do not start the next step yourself – suggest the command for it.
 
 ## Rules
-- READ-ONLY except: `--save` writes the checkpoint + pointer; step 7 writes `entities/.focus.md`. No Trello writes,
+- READ-ONLY except: `--save` writes the checkpoint + pointer; step 7 writes `entities/.focus.md`. No task changes,
   no drafts, no other file changes.
 - Client isolation: the general resume and `--list` may read the pointers and checkpoint headers of several
   clients (slugs, dates, next steps only); the detailed context is loaded for **one** scope only.
@@ -76,8 +75,8 @@ departments of the focused client. A name that matches more than one → ask whi
 ## Output
 1. **Resuming**: scope (client › project, or skill …) – last worked on `<YYYY-MM-DD HH:MM>` via `<command>` (or "reconstructed").
 2. **Where you stopped**: 2–4 lines (what was done, the note if any).
-3. **Changed since**: new comments, card moves, replies, files – or "nothing new".
-4. **Waiting on you**: approvals, answers, drafts to send, TODO items (with card links).
+3. **Changed since**: task moves, replies, files – or "nothing new".
+4. **Waiting on you**: approvals, answers, drafts to send, TODO items (with task ids).
 5. **Next step**: one concrete action + the command to run (e.g. `/wakil.process acme`, `/wakil.skill-project python api --done`).
 6. Focus set to … (client scopes only).
 

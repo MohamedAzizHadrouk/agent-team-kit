@@ -35,7 +35,7 @@ schedule and share.
 2. Write `.claude/commands/wakil.<command-name>.md` with the standard layout:
    front matter (`description`, `argument-hint`) · `# /wakil.<name> – <title>` · "Act as the manager … Arguments: the text the user wrote after the command" ·
    ## Purpose · ## Arguments (table) · ## Preconditions · ## Steps · ## Rules · ## Output · ## Schedulable · ## Examples.
-3. Steps reference manager.md sections instead of copying rules.
+3. Steps reference the manager's skills (`manager-*`) or manager.md sections instead of copying rules.
 4. Add the command to `COMMANDS.md` (catalog table + its group).
 5. Tell the owner: restart Claude Code (or open a new session) to see it in the `/` menu.
 
@@ -51,4 +51,4 @@ The new file path, the catalog line, how to use it.
 No.
 
 ## Examples
-- `/wakil.new-command weekly-report Summarise last week's done cards per project for the owner`
+- `/wakil.new-command weekly-report Summarise last week's done tasks per project for the owner`

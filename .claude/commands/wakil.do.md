@@ -1,5 +1,5 @@
 ---
-description: Run a request now with an agent (direct mode) – choose the agent with --agent or let the manager pick – no plan, no task file, no Trello card
+description: Run a request now with an agent (direct mode) – choose the agent with --agent or let the manager pick – no plan, no task file
 argument-hint: [<entity-slug|personal> [project|none]] [--agent <agent|auto>] <request>
 ---
 # /wakil.do – Do it now with an agent (direct mode)
@@ -9,21 +9,21 @@ Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: `$ARGUM
 ## Purpose
 The fastest way to use the agent team: the request is executed **now**, by the agent you choose or by the one the
 manager picks, without planning. It is the explicit form of a plain request (CLAUDE.md › Execution modes › Direct):
-no plan file, no task file, no Trello card – even when the entity has boards.
+no plan file, no task file.
 
-The three ways to get work done – pick by how much tracking you want:
+The ways to get work done – pick by how much tracking you want:
 | You want | Command | Tracking |
 |---|---|---|
 | it done now | `/wakil.do` (or a plain request) | none – result in the chat |
-| a plan in the project Kanban (Wakil Desktop) | `/wakil.plan` | plan + task files, `sync: local`, never Trello |
-| a plan on Trello too | `/wakil.plan.trello` | same files + one card per task in 📥 Proposed |
+| one tracked task | `/wakil.new-task` | one task file in 📥 proposed (Wakil Desktop Kanban) |
+| a plan in the project Kanban | `/wakil.plan` | plan + task files |
 
 ## Arguments
 | Argument | Required | Values | Default |
 |---|---|---|---|
 | `<entity-slug>` | no | slug from `entities/`, or `personal` (owner's personal projects / ecosystem) | focus (`entities/.focus.md`); no focus → ask |
 | `[project]` | no | a folder under the entity's `projects/`, or `none` | focus project, else `none` |
-| `--agent` | no | `auto` · `brand` · `ui-ux` · `fullstack-devops` · `marketing` · `media` · `learning-coach` · `news-curator` · `manager` (the manager does it itself) | `auto` |
+| `--agent` | no | `auto` · `brand` · `ui-ux` · `fullstack-devops` · `marketing` · `media` · `learning-coach` · `news-curator` · `advisor` · `manager` (the manager does it itself) | `auto` |
 | `<request>` | yes | free text: what to do, constraints, files or links | – |
 
 The first word is an entity only if it matches a folder in `entities/` (or is `personal`); the next one is a project
@@ -39,9 +39,9 @@ only if it matches a folder under that entity's `projects/` (or is `none`). Ever
    PROJECT.md) – golden rule 1. `personal` → `ecosystem/` files only.
 2. Resolve the **agent**:
    - `--agent <name>` → that agent, even if another would fit better (say so in one line if it is a poor fit).
-   - `auto` → pick from the request, the same way as a card label: design/UI → `ui-ux`, code/deploy → `fullstack-devops`,
+   - `auto` → pick from the request, the same way as a task title prefix: design/UI → `ui-ux`, code/deploy → `fullstack-devops`,
      social/SEO/copy → `marketing`, visuals/video → `media`, positioning/naming/identity → `brand`, learning → `learning-coach`,
-     news → `news-curator`; several fields → the manager splits the request and briefs each agent in turn;
+     news → `news-curator`, "help me choose / advise me" → `advisor` (suggestions only); several fields → the manager splits the request and briefs each agent in turn;
      small or organisational request → the manager does it itself.
 3. Missing context the agent needs (golden rule 2) → ask first: max 5 questions, each with a suggested default.
 4. Brief the agent (manager.md › Execution modes) with first lines:
@@ -53,8 +53,8 @@ only if it matches a folder under that entity's `projects/` (or is `none`). Ever
 7. Report in the chat.
 
 ## Rules
-- Never create a plan, a task file or a Trello card here. The owner wants tracking → suggest `/wakil.plan` or
-  `/wakil.plan.trello` with the same request.
+- Never create a plan or a task file here. The owner wants tracking → suggest `/wakil.plan` or `/wakil.new-task`
+  with the same request.
 - Approval gates still apply (golden rule 4): production deploys, publishing, spending, deleting, messaging customers,
   DNS/billing → stop and ask for an explicit "yes" in the chat first.
 - Never act beyond the owner's authority (POSITION.md) and never mix clients.

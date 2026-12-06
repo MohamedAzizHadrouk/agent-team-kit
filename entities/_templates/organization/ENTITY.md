@@ -7,14 +7,15 @@ Created: <YYYY-MM-DD>
 ## Context map (read in this order)
 | File | What it holds |
 |---|---|
-| `ENTITY.md` | this file – identity, business context, Trello, decisions log |
+| `ENTITY.md` | this file – identity, business context, decisions log |
 | `POSITION.md` | **the owner's position and role** in / with this organisation |
 | `RULES.md` | rules of this organisation: approvals, confidentiality, how tasks, reviews and notifications work |
 | `BRAND.md` | identity, tone, visual assets |
 | `ORG.md` | structure: departments → teams, who leads what, what the owner manages |
 | `PEOPLE.md` | employees, board members, volunteers, coaches (work / role contacts only) – **read by the Manager only** |
 | `departments/<dept>/DEPARTMENT.md` | one per department; `teams/<team>/TEAM.md` inside |
-| `projects/<project>/PROJECT.md` | one per project (independent of teams/departments) |
+| `projects/<project>/PROJECT.md` | one per project (independent of teams/departments); its tasks in `tasks/` |
+| `tasks/` | tasks that belong to no project |
 | `documents/INDEX.md` | organisation documents: what exists and where |
 
 ## Identity
@@ -41,11 +42,6 @@ Created: <YYYY-MM-DD>
 - Goals (what success looks like, measurable): TODO
 - Languages for deliverables: TODO
 - Markets / countries: TODO
-
-## Trello
-- Command Center (private – owner + agents only): <Organisation> – Command Center · <URL>
-- Team boards: listed in each TEAM.md and in entities/registry.md
-- Trello workspace / plan: TODO (free plan → ~10 collaborators max per workspace)
 
 ## Departments and teams → see ORG.md
 

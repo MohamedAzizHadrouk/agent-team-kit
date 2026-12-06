@@ -30,7 +30,7 @@ Kanban and AI usage, and can be planned with `/wakil.plan personal <slug> <goal>
 3. Create `ecosystem/projects/<slug>/PROJECT.md` from the template (`Client: personal`), plus empty `plans/`,
    `tasks/` and `assets/` folders. Decisions log: `- <date> – Project created – owner`.
 4. If it trains a tracked skill, write `Linked skill:` with the actual skill path under `knowledge/skills/` (and mention it in that skill's SKILL.md).
-5. Report the path and the next step: `/wakil.plan personal <slug> <goal>` (structured plan, no Trello) or just ask
+5. Report the path and the next step: `/wakil.plan personal <slug> <goal>` (structured plan) or just ask
    for the work directly.
 
 **list** – every folder of `ecosystem/projects/`: name, status, open tasks, latest decision.
@@ -43,7 +43,6 @@ Kanban and AI usage, and can be planned with `/wakil.plan personal <slug> <goal>
   personal data never goes into `entities/`.
 - Plans and tasks use the normal files (`plans/`, `tasks/`) and briefs start with `TASK: personal/<slug>/<T-NNN>`
   (direct requests: `Client: personal`, `Project: <slug>`), so usage is attributed to the project.
-- No Trello by default: `/wakil.plan.trello` is used only if the owner names a board for this project.
 
 ## Output
 The project path and summary, or the list of personal projects.

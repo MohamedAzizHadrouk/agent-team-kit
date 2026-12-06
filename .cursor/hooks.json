@@ -2,6 +2,8 @@
   "version": 1,
   "hooks": {
     "preToolUse": [{ "command": "node tools/file-lock.cjs hook --tool cursor --event preToolUse", "matcher": "Write" }],
+    "beforeShellExecution": [{ "command": "node tools/approval-gate.cjs hook --tool cursor", "timeout": 10 }],
+    "beforeMCPExecution": [{ "command": "node tools/approval-gate.cjs hook --tool cursor", "timeout": 10 }],
     "stop": [
       { "command": "node tools/file-lock.cjs hook --tool cursor --event stop" }
     ]

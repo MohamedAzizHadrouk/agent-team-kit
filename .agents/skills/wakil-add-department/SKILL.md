@@ -17,8 +17,8 @@ metadata:
 Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: the text the user wrote after the command
 
 ## Purpose
-Record a department (committee / pole / section) of an organisation (company, association, club). Only **managed** departments (managed by the owner – see POSITION.md) get teams,
-team boards and tasks; the others are kept for context (people, reviewers).
+Record a department (committee / pole / section) of an organisation (company, association, club). Only **managed** departments (managed by the owner – see POSITION.md) get teams
+and tasks; the others are kept for context (people, reviewers).
 
 ## Arguments
 | Argument | Required | Values | Default |
@@ -39,7 +39,7 @@ team boards and tasks; the others are kept for context (people, reviewers).
 5. If managed: offer `/wakil.add-team` for its teams.
 
 ## Rules
-- Not-managed departments: no boards, no cards, ever.
+- Not-managed departments: no teams, no tasks, ever.
 - Never invent missions or heads.
 
 ## Output

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Wakil – multi-tool sync.
-// The single source of truth is .claude/ (agents, agent skills, commands) + CLAUDE.md, used as-is by Claude Code.
+// The single source of truth is .claude/ (agents, skills in .claude/skills/, commands) + CLAUDE.md, used as-is by Claude Code.
+// It also checks the skills (name = folder, description, agent exists, skills: references, last-checked < 6 months).
 // This script GENERATES the files that Cursor and OpenAI Codex read, so the same agents, skills and commands
 // work there too:
 //   AGENTS.md                                   shared rules + how to run Wakil commands   (Codex, Cursor, others)
@@ -9,7 +10,10 @@
 //   .agents/skills/<agent>-<skill>/SKILL.md     the agents' method skills (Agent Skills standard)
 //   .cursor/agents/<agent>.md                   Cursor subagents
 //   .codex/agents/<agent>.toml                  Codex custom agents
-//   .wakil/tools.json                           what was generated and when (read by Wakil Desktop)
+//   .codex/rules/wakil.rules                    Codex approval rules (shell "ask" cases of tools/approval-gate.cjs)
+// Hand-written, not generated: .cursor/hooks.json and .codex/hooks.json (they run tools/approval-gate.cjs + file-lock.cjs).
+// Cursor also reads .claude/agents and .claude/skills directly; the .cursor/agents mirrors win on name clashes.
+//   .wakil/tools.json                          what was generated and when (read by Wakil Desktop)
 // Never edit generated files: edit .claude/ or CLAUDE.md, then run   node tools/sync-ai-tools.cjs
 // Only files listed in the previous .wakil/tools.json are ever deleted (stale generated files).
 //
@@ -36,12 +40,29 @@ function frontmatter(src) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n?/)
   const fm = {}
   if (!m) return { fm, body: src }
+  let listKey = null // a top-level "key:" with no value followed by "  - item" lines = YAML block list (agents' skills:)
   for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/)
-    if (kv) fm[kv[1].toLowerCase()] = kv[2].trim().replace(/^["']|["']$/g, '')
+    const item = line.match(/^\s*-\s+(.*)$/)
+    if (item && listKey) {
+      if (!Array.isArray(fm[listKey])) fm[listKey] = []
+      fm[listKey].push(item[1].trim().replace(/^["']|["']$/g, ''))
+      continue
+    }
+    // top-level "key: value", and one level of nesting (skills keep agent/category/… under "metadata:")
+    const kv = line.match(/^(\s*)([A-Za-z0-9_-]+)\s*:\s*(.*)$/)
+    if (!kv) continue
+    listKey = !kv[1] && !kv[3].trim() ? kv[2].toLowerCase() : null
+    const key = kv[2].toLowerCase()
+    const raw = kv[3].trim()
+    let value = raw.replace(/^["']|["']$/g, '')
+    if (/^".*"$/.test(raw)) { try { value = JSON.parse(raw) } catch {} }
+    if (!kv[1]) fm[key] = value
+    else if (!(key in fm)) fm[key] = value
   }
   return { fm, body: src.slice(m[0].length) }
 }
+// "skills:" as a block list (array) or the older inline form "[a, b]"
+const listOf = (v) => (Array.isArray(v) ? v : String(v || '').replace(/^\[|\]$/g, '').split(',')).map((x) => x.trim()).filter(Boolean)
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out
@@ -75,35 +96,72 @@ const agents = fs.existsSync(P('.claude/agents'))
         const file = P('.claude/agents', d.name, `${d.name}.md`)
         sources.push(file)
         const { fm, body } = frontmatter(read(file))
-        const skills = walk(P('.claude/agents', d.name, 'skills'))
-          .filter((f) => path.basename(f) === 'SKILL.md')
-          .sort()
-          .map((f) => {
-            sources.push(f)
-            const s = frontmatter(read(f))
-            const id = s.fm.skill || path.basename(path.dirname(f))
-            return {
-              agent: d.name,
-              id,
-              name: slug(`${d.name}-${id}`),
-              category: s.fm.category || '',
-              useWhen: s.fm['use-when'] || '',
-              inputs: s.fm.inputs || '',
-              output: s.fm.output || '',
-              title: (s.body.match(/^#\s+(.+)$/m) || [])[1] || id,
-              dir: path.dirname(f),
-              file: rel(f),
-              body: s.body,
-            }
-          })
-        return { id: d.name, name: fm.name || d.name, description: fm.description || '', model: fm.model || 'inherit', file: rel(file), body, skills }
+        return { id: d.name, name: fm.name || d.name, description: fm.description || '', model: fm.model || 'inherit', file: rel(file), body, skills: [], assigned: listOf(fm.skills) }
       })
   : []
+
+// Native Claude Code skills: .claude/skills/<agent>-<skill>/SKILL.md (one level; folders starting with _ or . are not skills)
+const warnings = []
+const SIX_MONTHS = 183 * 24 * 3600 * 1000
+const skillsRoot = P('.claude/skills')
+const allSkills = (fs.existsSync(skillsRoot) ? fs.readdirSync(skillsRoot, { withFileTypes: true }) : [])
+  .filter((d) => d.isDirectory() && !/^[_.]/.test(d.name) && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')))
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((d) => {
+    const f = path.join(skillsRoot, d.name, 'SKILL.md')
+    sources.push(f)
+    const s = frontmatter(read(f))
+    const byPrefix = agents.map((a) => a.id).filter((id) => d.name.startsWith(`${id}-`)).sort((a, b) => b.length - a.length)[0]
+    const agent = s.fm.agent || byPrefix || ''
+    const where = rel(f)
+    if (s.fm.name !== d.name) warnings.push(`${where}: name "${s.fm.name || ''}" should be "${d.name}" (the folder name)`)
+    if (!s.fm.description) warnings.push(`${where}: no description – Claude cannot know when to use it`)
+    if (agent && !agents.some((a) => a.id === agent)) warnings.push(`${where}: agent "${agent}" does not exist`)
+    const checked = Date.parse(s.fm['last-checked'] || '')
+    if (s.fm['last-checked'] && !Number.isNaN(checked) && Date.now() - checked > SIX_MONTHS)
+      warnings.push(`${where}: last-checked ${s.fm['last-checked']} is older than 6 months – re-check its facts`)
+    // skill template (.claude/templates/skill/): license, metadata.version, the six sections, < 500 lines
+    if (!s.fm.license) warnings.push(`${where}: no license (template: license: MIT)`)
+    if (!s.fm.version) warnings.push(`${where}: no metadata.version (template: version: "1.0")`)
+    const lines = read(f).split('\n').length
+    if (lines > 500) warnings.push(`${where}: ${lines} lines – keep SKILL.md under 500, move checklists to references/`)
+    const missing = ['Purpose', 'When to Use', 'Inputs & Prerequisites', 'Step-by-Step Workflow', 'Guardrails & Constraints', 'Output Format']
+      .filter((h) => !new RegExp(`^## ${h.replace(/[&]/g, '\\$&')}\\s*$`, 'm').test(s.body))
+    if (missing.length) warnings.push(`${where}: missing template section(s): ${missing.join(', ')}`)
+    for (const ref of new Set([...s.body.matchAll(/`((?:references|assets|scripts)\/[^`*<>\s]+)`/g)].map((x) => x[1])))
+      if (!fs.existsSync(path.join(path.dirname(f), ref))) warnings.push(`${where}: refers to ${ref}, which does not exist`)
+    return {
+      agent,
+      id: agent && d.name.startsWith(`${agent}-`) ? d.name.slice(agent.length + 1) : d.name,
+      name: d.name,
+      description: s.fm.description || '',
+      category: s.fm.category || '',
+      useWhen: s.fm['use-when'] || '',
+      inputs: s.fm.inputs || '',
+      output: s.fm.output || '',
+      license: s.fm.license || '',
+      version: s.fm.version || '',
+      title: (s.body.match(/^#\s+(.+)$/m) || [])[1] || d.name,
+      dir: path.dirname(f),
+      file: where,
+      body: s.body,
+    }
+  })
+for (const s of allSkills) agents.find((a) => a.id === s.agent)?.skills.push(s)
+// skills: [..] assigned in an agent's frontmatter must exist
+for (const a of agents) {
+  const { fm } = frontmatter(read(P(a.file)))
+  if (fm.skills && !Array.isArray(fm.skills)) warnings.push(`${a.file}: skills: should be a block list ("  - <skill>" per line), as in .claude/templates/agent/AGENT.md`)
+  const sections = ['# Role & Persona', '## Scope & Permissions', '## Startup & Context Protocol', '## Step-by-Step Workflow', '## Guardrails & Constraints', '## Output & Handoff Format']
+  const absent = sections.filter((h) => !a.body.split('\n').some((l) => l.trim() === h))
+  if (absent.length) warnings.push(`${a.file}: missing template section(s): ${absent.join(', ')}`)
+  if (fm.tools && !/\bSkill\b/.test(fm.tools)) warnings.push(`${a.file}: tools: has no Skill – the agent cannot load its skills`)
+  for (const n of a.assigned) if (!allSkills.some((s) => s.name === n)) warnings.push(`${a.file}: skills: lists "${n}", which does not exist in .claude/skills/`)
+}
 sources.push(P('CLAUDE.md'))
 const claudeMd = read(P('CLAUDE.md'))
 const main = agents.find((a) => a.id === 'manager')
 const specialists = agents.filter((a) => a.id !== 'manager')
-const allSkills = agents.flatMap((a) => a.skills)
 
 // ---------- writer that remembers what it generated ----------
 const manifestPath = P('.wakil/tools.json')
@@ -130,7 +188,11 @@ const cmdRows = commands
 const agentRows = agents
   .map((a) => `| ${a.id} | \`${a.file}\` | ${a.id === 'manager' ? 'main agent (you)' : `\`.cursor/agents/${a.id}.md\` · \`.codex/agents/${a.id}.toml\``} | ${a.skills.length} |`)
   .join('\n')
-const skillRows = allSkills.map((s) => `| ${s.agent} | ${s.category} | \`${s.name}\` | ${s.useWhen.replace(/\|/g, '/')} |`).join('\n')
+// One line per agent, names only: Cursor and Codex already read each skill's description from .agents/skills,
+// and a "use when" table per skill would push AGENTS.md past Codex's 32 KiB limit.
+const skillRows = [...new Set(allSkills.map((s) => s.agent))]
+  .map((a) => `| ${a} | ${allSkills.filter((s) => s.agent === a).map((s) => `\`${s.name}\``).join(' · ')} |`)
+  .join('\n')
 write(
   'AGENTS.md',
   `${header('CLAUDE.md + .claude/')}
@@ -166,24 +228,31 @@ ${agentRows}
 Delegate a task to a specialist with your tool's subagent feature – Claude Code: the Agent tool with
 \`subagent_type: <agent>\`; Cursor: \`/<agent> <task>\` or "use the <agent> subagent"; Codex: ask to spawn the custom
 agent \`<agent>\`. If your tool cannot run subagents, do the work yourself **as that agent**: read its definition file
-and its \`skills/INDEX.md\`, and follow them. Every specialist brief starts with
+and use its skills (\`<agent>-*\`, table below). Every specialist brief starts with
 \`TASK: <entity>/<project|none>/<task-id>\`.
 
 ## Skills (methods of the specialists)
-Each agent's skills are indexed in \`.claude/agents/<agent>/skills/INDEX.md\`. They are mirrored as Agent Skills in
-\`.agents/skills/<agent>-<skill>/\` for Cursor and Codex.
+Each agent's skills are native Claude Code skills in \`.claude/skills/<agent>-<skill>/SKILL.md\`, mirrored as Agent
+Skills in \`.agents/skills/<agent>-<skill>/\` for Cursor and Codex. An agent uses only its own (\`<agent>-*\`) and the
+ones listed in the \`skills:\` frontmatter of its definition. Load a skill when its description ("Use when …")
+matches the task; the manager's skills hold its procedures (operating loop, reviews, emails, checkpoints…).
 
-| Agent | Category | Skill | Use when |
-|---|---|---|---|
+| Agent | Skills |
+|---|---|
 ${skillRows}
 
 ## Tool notes
-- Connectors (Trello, Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
+- Connectors (Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
   your tool, say so and stop (\`NEEDS_INFO\`) – never work around it. \`tools/outlook-draft.ps1\` works from any tool.
 - Changed an agent, a skill or a command in \`.claude/\`? Run \`node tools/sync-ai-tools.cjs\` (or \`/wakil.sync-tools\`).
 - Commands missing because the tool is open on a sub-folder (a project's code repo)? Run
   \`node tools/sync-ai-tools.cjs --global\` once: the commands are then installed for the user and work in any folder.
-- Never edit the generated files (\`AGENTS.md\`, \`.agents/skills/\`, \`.cursor/commands/\`, \`.cursor/agents/\`, \`.codex/agents/\`).
+- Approval gate (golden rules 4 and 10) – \`tools/approval-gate.cjs\` runs in every tool: Claude Code
+  (\`.claude/settings.json\`), Cursor (\`.cursor/hooks.json\`, before shell and MCP calls) and Codex (\`.codex/hooks.json\`
+  + \`.codex/rules/wakil.rules\`; trust the project and approve the hooks once with \`/hooks\`). A refusal or an approval
+  prompt is never worked around (no other tool, no script, no API call).
+- Never edit the generated files (\`AGENTS.md\`, \`.agents/skills/\`, \`.cursor/commands/\`, \`.cursor/agents/\`, \`.codex/agents/\`,
+  \`.codex/rules/wakil.rules\`).
 
 ---
 
@@ -233,14 +302,16 @@ ${body}`,
 
 // ---------- agents' method skills ----------
 for (const s of allSkills) {
-  const desc = `${s.agent} skill (${s.category}) – ${s.title}. Use when: ${s.useWhen}.${s.output ? ` Output: ${s.output}.` : ''}`
+  const desc = s.description || `${s.agent} skill (${s.category}) – ${s.title}. Use when: ${s.useWhen}.${s.output ? ` Output: ${s.output}.` : ''}`
   write(
     `.agents/skills/${s.name}/SKILL.md`,
     `---
 name: ${s.name}
 description: ${yamlStr(desc)}
+license: ${s.license || 'MIT'}
 metadata:
   source: ${yamlStr(s.file)}
+  version: ${yamlStr(s.version || '1.0')}
   agent: ${yamlStr(s.agent)}
   category: ${yamlStr(s.category)}
 ---
@@ -261,8 +332,10 @@ ${s.body}`,
 const agentFooter = (a) => `
 
 ---
-Your skills: read \`.claude/agents/${a.id}/skills/INDEX.md\` first, pick the rows that match the brief, follow those
-\`SKILL.md\` files (also available as \`.agents/skills/${a.id}-*\`). Shared rules: \`AGENTS.md\` / \`CLAUDE.md\`.`
+Your skills: the Agent Skills \`.agents/skills/${a.id}-*\` (source \`.claude/skills/${a.id}-*\`) – use those whose
+description matches the brief and follow them${a.assigned.length ? `. Assigned to you (load them first): ${a.assigned.map((n) => `\`${n}\``).join(', ')}` : ''}.
+A skill folder may hold \`references/\` (read when a step needs it) and \`assets/output-template.md\` (your result layout).
+Shared rules: \`AGENTS.md\` / \`CLAUDE.md\`.`
 for (const a of specialists) {
   write(
     `.cursor/agents/${a.id}.md`,
@@ -281,6 +354,19 @@ ${a.body}${agentFooter(a)}
 name = ${JSON.stringify(a.id)}
 description = ${JSON.stringify(a.description.replace(/\s+/g, ' ').trim())}
 developer_instructions = ${JSON.stringify(a.body.trim() + agentFooter(a))}
+`,
+  )
+}
+
+// ---------- Codex approval rules (the shell "ask" cases of tools/approval-gate.cjs) ----------
+if (fs.existsSync(P('tools/approval-gate.cjs'))) {
+  const { CODEX_PREFIX_RULES } = require(P('tools/approval-gate.cjs'))
+  write(
+    '.codex/rules/wakil.rules',
+    `# ${MARK} from tools/approval-gate.cjs – do not edit here.
+# Codex hooks cannot ask for approval, so the shell commands that need the owner's "yes" (golden rule 4) are prefix
+# rules: "prompt" asks the owner, "forbidden" refuses. Check one: codex execpolicy check --pretty --rules .codex/rules/wakil.rules -- git push origin main
+${CODEX_PREFIX_RULES.map(([decision, pattern, why]) => `prefix_rule(pattern=${JSON.stringify(pattern)}, decision="${decision}", justification=${JSON.stringify(why)})`).join('\n')}
 `,
   )
 }
@@ -365,9 +451,9 @@ fs.writeFileSync(
       generatedAt: new Date().toISOString(),
       sourceMtime: new Date(sourceMtime).toISOString(),
       tools: {
-        claude: { reads: ['CLAUDE.md', '.claude/agents', '.claude/commands'] },
-        cursor: { reads: ['AGENTS.md', '.cursor/commands', '.agents/skills', '.cursor/agents'] },
-        codex: { reads: ['AGENTS.md', '.agents/skills', '.codex/agents'] },
+        claude: { reads: ['CLAUDE.md', '.claude/agents', '.claude/skills', '.claude/commands'] },
+        cursor: { reads: ['AGENTS.md', '.cursor/commands', '.agents/skills', '.cursor/agents', '.cursor/hooks.json'] },
+        codex: { reads: ['AGENTS.md', '.agents/skills', '.codex/agents', '.codex/hooks.json', '.codex/rules'] },
       },
       counts: { commands: commands.length, agents: agents.length, subagents: specialists.length, skills: allSkills.length },
       files: written.sort(),
@@ -384,3 +470,6 @@ console.log(
       ? ` · ${globalCount} global command skills → ${userSkills}`
       : '\nTip: run with --global so the /wakil commands also work when Cursor or Codex is opened on a sub-folder.'),
 )
+const agentsMdBytes = fs.statSync(P('AGENTS.md')).size
+if (agentsMdBytes > 32 * 1024) warnings.push(`AGENTS.md is ${agentsMdBytes} bytes: Codex reads only the first 32 KiB (project_doc_max_bytes) – shorten CLAUDE.md`)
+if (warnings.length) console.warn(`\nStructure check – ${warnings.length} warning(s):\n` + warnings.map((w) => `  - ${w}`).join('\n'))

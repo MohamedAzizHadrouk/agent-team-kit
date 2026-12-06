@@ -12,7 +12,7 @@ Never ask for or store: ID numbers, passwords, bank details, health details, oth
 3. What do you do? (employee, own company, freelance, agency, student…) – one line per role.
 4. Which companies, associations, clubs or clients do you work for or belong to? For each: company, association,
    club or individual? (each one becomes an entity folder later, with `/wakil.add-entity`)
-5. Which tools do you use daily? (mail/Outlook, Trello, Figma, GitHub, calendar…)
+5. Which tools do you use daily? (mail/Outlook, Figma, GitHub, calendar…)
 
 ## C. Your life areas and goals (→ PROFILE.md › Life areas, Goals, Values)
 6. Which areas do you want help with? (work & clients · learning & skills · news & trends · planning & to-dos · personal projects · other)
@@ -29,4 +29,3 @@ Never ask for or store: ID numbers, passwords, bank details, health details, oth
 - News and trends → `/wakil.news-preferences`, then `/wakil.news`
 - Personal brand → `/wakil.brand --setup`
 - First entity (client, company, association, club) → `/wakil.add-entity <company|association|club|individual> [name]`
-- Trello → `/wakil.setup-trello --templates`

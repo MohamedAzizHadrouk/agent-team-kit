@@ -6,8 +6,9 @@
 - The owner approves: everything else before it is shown to the client.
 
 ## Tasks
-- Single Trello board (Backlog → … → Done). A task MAY belong to a project or to none.
-- Dates (start / due): optional.
+- Task files (Kanban in Wakil Desktop): proposed → approved (owner) → … → done (owner). A task MAY belong to a
+  project or to none.
+- Due date: optional.
 
 ## Communication
 - Channel and language with the client: TODO

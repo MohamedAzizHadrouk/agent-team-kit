@@ -63,7 +63,7 @@ and projects. If a name matches more than one kind (e.g. a team and a project), 
 
 ## Rules
 - One client at a time (golden rule 1): setting a new focus replaces the old one; never load two clients.
-- Read-only for everything except `entities/.focus.md`: no Trello writes, no drafts, no other file writes.
+- Read-only for everything except `entities/.focus.md`: no task changes, no drafts, no other file writes.
 - Do not read `PEOPLE.md` for the summary; never show emails.
 - The focus file holds slugs only – no people, emails or other client data. It is git-ignored (`entities/*`).
 - The focus is a **default**, not a lock: an explicit `<entity-slug>` (or project/team) in any command wins

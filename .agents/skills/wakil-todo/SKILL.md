@@ -38,7 +38,7 @@ A simple daily to-do list that lives next to the day's news: `ecosystem/news/<YY
    SKILL.md › Progress log.
 
 ## Rules
-- Client tasks belong on the client's Trello board – if an item is clearly a client task, suggest `/wakil.new-task` instead
+- Client tasks belong in the client's task files – if an item is clearly a client task, suggest `/wakil.new-task` instead
   (and never write client confidential details here).
 
 ## Output

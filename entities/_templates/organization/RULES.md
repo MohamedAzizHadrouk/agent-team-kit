@@ -7,12 +7,11 @@
 - Other approvals needed (e.g. legal, direction) and when: TODO
 - Approval turnaround expected: TODO
 
-## Tasks (Command Center)
-- Every task is written on the Command Center (agent and human).
-- A task MAY belong to one project (`Project:` line + `project : <name>` label) or to none.
+## Tasks (task files – the Kanban in Wakil Desktop)
+- Every task (agent and human) is a task file in `projects/<project>/tasks/` or, with no project, in `tasks/`.
 - Assignee (human task): one person from PEOPLE.md, by name. Reviewers: optional, one or more, by name.
-- Dates: start date and/or due date – both optional.
-- Flow: Proposed → Approved (owner) → In Progress → [Peer Review if reviewers] → Awaiting Final Approval → Done (owner).
+- Due date: optional.
+- Flow: proposed → approved (owner) → in-progress → [peer-review if reviewers] → awaiting-approval → done (owner).
 
 ## Reviews
 - Reviewers review first; the owner always has the last word.
@@ -21,8 +20,7 @@
 ## Notifications
 - Channel: email from the owner's mailbox – see `entities/_templates/email-templates.md`.
 - Mode: drafts (owner clicks Send) | direct send after the owner's OK per run: TODO
-- People are NOT invited to Trello unless listed here: TODO
-- Results: posted as comments/files on the TEAM board card (by the owner or an invited member), or forwarded email replies – the Manager copies them to the Command Center and into the context files.
+- Results: forwarded email replies (or told by the owner) – the Manager records them in the task file and the context files (`/wakil.reply`).
 - Review replies: the owner forwards/pastes them | TODO
 
 ## Confidentiality

@@ -2,7 +2,7 @@
 <!-- Copy this folder as departments/<department-slug>/ for each department. -->
 Client: <entity-slug>
 Slug: <department-slug>
-Managed by the owner: yes | no      <!-- no → no Trello boards, no tasks; kept only for context -->
+Managed by the owner: yes | no      <!-- no → no teams, no tasks; kept only for context -->
 Updated: <YYYY-MM-DD>
 
 ## Role of the department

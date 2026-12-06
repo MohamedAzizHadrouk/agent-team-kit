@@ -3,7 +3,8 @@
 Type `/` in Claude Code to see them. Every command starts with `wakil.` (e.g. `/wakil.process`) and is one file in `.claude/commands/wakil.<name>.md` with the same
 sections: **Purpose · Arguments · Preconditions · Steps · Rules · Output · Schedulable · Examples**.
 Change a command by editing its file; add one with `/wakil.new-command`. Detailed rules live in
-`.claude/agents/manager/manager.md` – command files point to its sections, so a rule changed there applies everywhere.
+`.claude/agents/manager/manager.md` (core) and the manager's skills `.claude/skills/manager-*` (procedures) – command
+files point to them, so a rule changed there applies everywhere.
 
 Notation: `<required>` · `[optional]` · `a|b` = one of. `<entity-slug>` = a client from `entities/registry.md`.
 After `/wakil.focus`, a missing `<entity-slug>` (and project / team) is taken from the focus; an explicit one always wins.
@@ -11,7 +12,7 @@ After `/wakil.focus`, a missing `<entity-slug>` (and project / team) is taken fr
 ## Personal ecosystem (`ecosystem/` – private)
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
-| `/wakil.setup` | `[--resume] [--check-only]` | First-run guide: tool check, create `ecosystem/`, interview about you, then skills, news, clients, Trello | ❌ |
+| `/wakil.setup` | `[--resume] [--check-only]` | First-run guide: tool check, create `ecosystem/`, interview about you, then skills, news, clients | ❌ |
 | `/wakil.profile` | `[--show] [section] [new information]` | Show or update what Claude knows about you (PROFILE.md) | ❌ |
 | `/wakil.skills` | `[--show] [--review] [skill]` | Interview about your skills, or show / review learning progress (SKILLS.md) | `--show`, `--review` |
 | `/wakil.learn` | `<skill> [goal]` | "I want to learn X": skill folder, level + goal, roadmap with real resources, first practice project | ❌ |
@@ -28,59 +29,65 @@ After `/wakil.focus`, a missing `<entity-slug>` (and project / team) is taken fr
 |---|---|---|---|
 | `/wakil.focus` | `[entity-slug] [department] [team] [project]` · `--show` · `--clear` | Select the working context; load only it and use it as the default client/project/team for the next commands | ❌ |
 | `/wakil.resume` | `[entity-slug [project\|team\|department]] \| skill <skill> \| personal\|news\|todo\|setup\|profile` · `--save ["note"]` · `--list` · `[--no-focus]` | Where did I stop? Last checkpoint (in general, or for a client, project, team or skill), what changed since, what waits for you, the next step; `--save` bookmarks now | ❌ |
-| `/wakil.process` | `<entity-slug\|all> [--dry-run]` | Full loop: audit team boards, sync comments into context, Peer Review, approved cards (agents + human dispatch), Needs Changes, Done, Blocked → report | ✅ |
+| `/wakil.process` | `<entity-slug\|all> [--dry-run]` | Full loop over the client's task files: replies, peer review, approved tasks (agents + human dispatch by email draft), needs changes, done, blocked → report | ✅ |
 | `/wakil.overview` | `<entity-slug> [project\|team]` | Read-only picture: what waits for you, what's blocked, what's in progress | ✅ |
-| `/wakil.sync` | `<entity-slug>` | Only bring team-board work (comments, files, Ready for Review) back to the Command Center and the context | ✅ |
-| `/wakil.reply` | `<entity-slug> <card> <pasted reply>` | Record an email reply (a person's result or a reviewer's ✅/🔁) on the right card | ❌ |
+| `/wakil.reply` | `<entity-slug> <task> <pasted reply>` | Record an email reply (a person's result or a reviewer's ✅/🔁) in the right task file | ❌ |
 
 ## Tasks & projects
-Three ways to get work done – choose how much tracking you want. Entity / project default to the focus
-(`/wakil.focus`); `--agent` chooses the agent (default `auto`: the manager picks the best one per task).
+Choose how much tracking you want. Entity / project default to the focus (`/wakil.focus`); `--agent` chooses the
+agent (default `auto`: the manager picks the best one per task). Tracked tasks are task files – the project Kanban in
+Wakil Desktop; you approve and close them.
 
-### 1 · Do it now (direct – no plan, no task file, no Trello)
+### 1 · Do it now (direct – no plan, no task file)
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
 | `/wakil.do` | `[<entity-slug\|personal> [project\|none]] [--agent <agent\|auto>] <request>` | Runs the request **now** with the chosen agent (or the best fit); result in the chat | ❌ |
 | *(plain request)* | – | Same as `/wakil.do` with `--agent auto` | – |
+| `/wakil.agent` | `<agent> [<entity-slug\|personal> [project\|none]] <task>` | Call one agent by name to do the task now (with its own skills) | ❌ |
+| `/wakil.use-skill` | `<skill[,skill…]> [<entity-slug\|personal> [project\|none]] <task>` | Run the task with **only** the named skill(s) | ❌ |
+| `/wakil.agent-skill` | `<agent> <skill[,skill…]> [<entity-slug\|personal> [project\|none]] <task>` | An agent + skills you choose (its own or another agent's) for one task | ❌ |
+| `/wakil.advise` | `[<entity-slug\|personal>] <question>` | The `advisor` analyses a choice or your situation and suggests – it never decides | ❌ |
 
-### 2 · Plan locally (project Kanban in Wakil Desktop – never Trello)
+### 2 · Track it (task files – project Kanban in Wakil Desktop)
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
-| `/wakil.plan` | `[<entity-slug> <project\|none>] [--agent <a>] <goal>` · `approve <plan-id\|T-…>` · `run <plan-id\|T-NNN\|next\|approved>` · `show` | **Local plan**: plan file + task files (phases, order, dependencies) in the project Kanban; approve, then run | `show` |
-| `/wakil.task` | `<entity-slug> <project\|none> [<task-id> show\|status <s>\|note "…"]` · `--import <entity-slug>` | Show / move local task files (the Kanban cards) – also used for Trello twins | `--import` |
-
-### 3 · Plan on Trello (same files + one card per task)
-| Command | Arguments | What it does | Schedulable |
-|---|---|---|---|
-| `/wakil.plan.trello` | `[<entity-slug> <project\|none>] [--agent <a>] <goal>` · `--from <plan-id>` | **Trello plan**: the markdown plan + one card per task in 📥 Proposed (after your OK); `--from` publishes a local plan | ❌ |
-| `/wakil.new-task` | `<entity-slug> <project\|none> <description>` | One single card in 📥 Proposed (team, executor, assignee, reviewers, criteria, labels) + its task file | ❌ |
-| `/wakil.plan-project` | `<entity-slug> <project> [--next N]` | Older form of `/wakil.plan.trello` for a whole project | ❌ |
+| `/wakil.new-task` | `<entity-slug> <project\|none> <description>` | One task file in 📥 proposed (team, executor, assignee, reviewers, criteria) | ❌ |
+| `/wakil.plan` | `[<entity-slug> <project\|none>] [--agent <a>] <goal>` · `approve <plan-id\|T-…>` · `run <plan-id\|T-NNN\|next\|approved>` · `show` | **Plan**: plan file + task files (phases, order, dependencies); approve, then run | `show` |
+| `/wakil.plan-project` | `<entity-slug> <project> [--next N]` | Break a whole project (PROJECT.md) into tasks after your OK | ❌ |
+| `/wakil.task` | `<entity-slug> <project\|none> [<task-id> show\|status <s>\|note "…"]` | Show / move / annotate task files – how you approve (`approved`) and close (`done`) | ❌ |
 
 ### Projects
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
-| `/wakil.new-project` | `<entity-slug> <name> [goal]` | Create PROJECT.md and say which `project : …` label to create | ❌ |
+| `/wakil.new-project` | `<entity-slug> <name> [goal]` | Create PROJECT.md with its `tasks/` and `plans/` folders | ❌ |
 | `/wakil.personal-project` | see Personal ecosystem | Your own projects (`personal` in the commands above) | – |
 
 ## Entities (organisations & individuals)
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
-| `/wakil.add-entity` | `<company\|association\|club\|individual> [name]` | Add an organisation (company, association, club) or an individual: questionnaire → `entities/<slug>/` from template → boards → registry | ❌ |
+| `/wakil.add-entity` | `<company\|association\|club\|individual> [name]` | Add an organisation (company, association, club) or an individual: questionnaire → `entities/<slug>/` from template → registry | ❌ |
 | `/wakil.add-people` | `<entity-slug>` + pasted list | Add / update PEOPLE.md (work contacts only) | ❌ |
 | `/wakil.add-department` | `<entity-slug> <name> [managed\|not-managed]` | DEPARTMENT.md + ORG.md | ❌ |
-| `/wakil.add-team` | `<entity-slug> <department> <team>` | TEAM.md + team board + registry row + label to create | ❌ |
+| `/wakil.add-team` | `<entity-slug> <department> <team>` | TEAM.md + ORG.md / DEPARTMENT.md updated | ❌ |
 | `/wakil.add-document` | `<entity-slug> <file\|link\|text> [about] [--confidential]` | File + index a document and extract facts into the context | ❌ |
 | `/wakil.update-context` | `<entity-slug> <information>` | Save new info in the right file with a dated log entry | ❌ |
 | `/wakil.consult` | `<entity-slug> <question>` | Ask an entity’s consultant and retain confirmed context | ❌ |
 
+
+## Agents & skills (`.claude/agents/`, `.claude/skills/` – templates in `.claude/templates/`)
+| Command | Arguments | What it does | Schedulable |
+|---|---|---|---|
+| `/wakil.new-agent` | `<agent-name> <role…>` | Add an agent from the agent template (tools, skills, scope, handoff) | ❌ |
+| `/wakil.new-skill` | `<agent> <skill-slug> <purpose> [--preload]` | Add a skill folder (SKILL.md + references/ + assets/ + scripts/) from the skill template | ❌ |
+| `/wakil.modify` | `<agent\|skill> <name> <change>` | Change an agent or a skill, keeping its template structure and version | ❌ |
+| `/wakil.assign-skill` | `<agent> add\|remove <skill[,skill…]>` | Add or remove skills on an agent (`skills:` list, preloaded) | ❌ |
+| `/wakil.chat-to-skill` | `<agent> [skill-slug] [--preload]` | Turn this conversation's method into a generic skill and assign it | ❌ |
 
 ## Setup & maintenance
 | Command | Arguments | What it does | Schedulable |
 |---|---|---|---|
 | `/wakil.setup` | see Personal ecosystem | Start here after cloning the repo | ❌ |
 | `/wakil.locks` | `[show]` · `release <path…>\|--stale\|--owner <id>\|--all` · `take <path…> --owner <name>` | File locks between agents: who edits which file now; release or take a lock (Codex, manual work) | `show`, `release --stale` |
-| `/wakil.setup-trello` | `[entity-slug] [--templates]` | Create the Trello templates or a client's boards from board-spec.md | ❌ |
-| `/wakil.butler-rules` | `<entity-slug> <team\|all>` | Print the Butler rules ready to paste | ❌ |
 | `/wakil.schedule-local` | `"<command>" <interval> [days] [hours]` · `--list` · `--remove <name>` | Run a schedulable command automatically on this computer | ❌ |
 | `/wakil.check-privacy` | `[--staged-only]` | Check nothing private would be committed / pushed | ✅ |
 | `/wakil.sync-tools` | `[--check] [--global]` | Regenerate AGENTS.md, `.agents/skills`, `.cursor/commands`, `.cursor/agents`, `.codex/agents` so the agents, skills and commands work in Cursor and Codex (`--global`: in any folder) | ✅ |

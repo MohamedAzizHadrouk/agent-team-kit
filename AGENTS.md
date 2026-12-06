@@ -16,43 +16,48 @@ The user may type a command in any of these forms – they all mean the same thi
 |---|---|---|---|
 | `/wakil.add-department` | `/wakil.add-department` or `/wakil-add-department` | `$wakil-add-department` | Add a department (committee, section) to an organisation – company, association or club (DEPARTMENT.md + ORG.md) |
 | `/wakil.add-document` | `/wakil.add-document` or `/wakil-add-document` | `$wakil-add-document` | File a client document, index it, and extract useful facts into the context files |
-| `/wakil.add-entity` | `/wakil.add-entity` or `/wakil-add-entity` | `$wakil-add-entity` | Add a new entity – an organisation (company, association, club) or an individual – questionnaire, folder, boards, registry |
+| `/wakil.add-entity` | `/wakil.add-entity` or `/wakil-add-entity` | `$wakil-add-entity` | Add a new entity – an organisation (company, association, club) or an individual – questionnaire, folder, registry |
 | `/wakil.add-people` | `/wakil.add-people` or `/wakil-add-people` | `$wakil-add-people` | Add or update people in a client's PEOPLE.md (work contacts only) |
 | `/wakil.add-resource` | `/wakil.add-resource` or `/wakil-add-resource` | `$wakil-add-resource` | Add a book, course or resource (article, video, tool, community) to one of your skills |
-| `/wakil.add-team` | `/wakil.add-team` or `/wakil-add-team` | `$wakil-add-team` | Add a team to a managed department – TEAM.md, team board, registry row, label to create |
+| `/wakil.add-team` | `/wakil.add-team` or `/wakil-add-team` | `$wakil-add-team` | Add a team to a managed department – TEAM.md, ORG.md and DEPARTMENT.md updated |
+| `/wakil.advise` | `/wakil.advise` or `/wakil-advise` | `$wakil-advise` | Ask the advisor to analyse a choice or your situation and give suggestions – it never decides for you |
+| `/wakil.agent-skill` | `/wakil.agent-skill` or `/wakil-agent-skill` | `$wakil-agent-skill` | Call an agent with a chosen set of skills for one task (agent + skills, direct mode) |
+| `/wakil.agent` | `/wakil.agent` or `/wakil-agent` | `$wakil-agent` | Call one agent by name to do a task now (direct mode) – it uses its own skills; no task file |
+| `/wakil.assign-skill` | `/wakil.assign-skill` or `/wakil-assign-skill` | `$wakil-assign-skill` | Add or remove a skill on an agent (its skills: list – preloaded when the agent starts) |
 | `/wakil.brand` | `/wakil.brand` or `/wakil-brand` | `$wakil-brand` | Build and run your personal brand – strategy, one folder per channel (Instagram, TikTok, LinkedIn…) with its content, ideas, plans and post drafts (ecosystem/brand/) |
-| `/wakil.butler-rules` | `/wakil.butler-rules` or `/wakil-butler-rules` | `$wakil-butler-rules` | Print the Butler rules for a team board, filled and ready to paste in Trello |
+| `/wakil.chat-to-skill` | `/wakil.chat-to-skill` or `/wakil-chat-to-skill` | `$wakil-chat-to-skill` | Turn the method of this conversation into a reusable skill (generic, no client data) and assign it to an agent |
 | `/wakil.check-privacy` | `/wakil.check-privacy` or `/wakil-check-privacy` | `$wakil-check-privacy` | Check that no client data, people or emails would be committed or pushed to git |
 | `/wakil.consult` | `/wakil.consult` or `/wakil-consult` | `$wakil-consult` | Ask an entity's private consultant a question and retain useful confirmed context |
-| `/wakil.do` | `/wakil.do` or `/wakil-do` | `$wakil-do` | Run a request now with an agent (direct mode) – choose the agent with --agent or let the manager pick – no plan, no task file, no Trello card |
+| `/wakil.do` | `/wakil.do` or `/wakil-do` | `$wakil-do` | Run a request now with an agent (direct mode) – choose the agent with --agent or let the manager pick – no plan, no task file |
 | `/wakil.focus` | `/wakil.focus` or `/wakil-focus` | `$wakil-focus` | Select the working context (client, department, team, project) so the next commands use it by default |
 | `/wakil.learn` | `/wakil.learn` or `/wakil-learn` | `$wakil-learn` | I want to learn X" – create the skill folder, set level and goal, propose a roadmap with real resources and a first practice project |
 | `/wakil.list-commands` | `/wakil.list-commands` or `/wakil-list-commands` | `$wakil-list-commands` | Show all available commands with their arguments and examples (COMMANDS.md) |
 | `/wakil.locks` | `/wakil.locks` or `/wakil-locks` | `$wakil-locks` | File locks – see which agent is editing which file, release a lock, or take one by hand (Codex, manual work) so two agents never edit the same file |
+| `/wakil.modify` | `/wakil.modify` or `/wakil-modify` | `$wakil-modify` | Modify an agent or a skill (role, rules, tools, triggers, steps, references) and keep it aligned with its template |
+| `/wakil.new-agent` | `/wakil.new-agent` or `/wakil-new-agent` | `$wakil-new-agent` | Add a new agent from the agent template (role, scope, startup protocol, workflow, guardrails, handoff, tools, skills) |
 | `/wakil.new-command` | `/wakil.new-command` or `/wakil-new-command` | `$wakil-new-command` | Create a new command file from the standard layout and add it to COMMANDS.md |
-| `/wakil.new-project` | `/wakil.new-project` or `/wakil-new-project` | `$wakil-new-project` | Create a new project for a client (PROJECT.md) and say which Trello label to create |
-| `/wakil.new-task` | `/wakil.new-task` or `/wakil-new-task` | `$wakil-new-task` | Draft a complete task card in Proposed (team, executor, assignee, reviewers, criteria, labels) |
+| `/wakil.new-project` | `/wakil.new-project` or `/wakil-new-project` | `$wakil-new-project` | Create a new project for a client (PROJECT.md + its task board in Wakil Desktop) |
+| `/wakil.new-skill` | `/wakil.new-skill` or `/wakil-new-skill` | `$wakil-new-skill` | Add a skill to an agent from the skill template (folder with SKILL.md, references/, assets/, scripts/) |
+| `/wakil.new-task` | `/wakil.new-task` or `/wakil-new-task` | `$wakil-new-task` | Draft a complete task file in Proposed (team, executor, assignee, reviewers, criteria) – shown in the Wakil Desktop Kanban |
 | `/wakil.news-preferences` | `/wakil.news-preferences` or `/wakil-news-preferences` | `$wakil-news-preferences` | Interview or update your news and trend preferences (news/PREFERENCES.md) used by /wakil.news |
 | `/wakil.news` | `/wakil.news` or `/wakil-news` | `$wakil-news` | Build the day's folder news/YYYY/MM/DD with NEWS.md, TRENDS.md and TODO.md, following your preferences |
 | `/wakil.overview` | `/wakil.overview` or `/wakil-overview` | `$wakil-overview` | Read-only overview of a client – what waits for you, what is blocked, what is in progress |
 | `/wakil.personal-project` | `/wakil.personal-project` or `/wakil-personal-project` | `$wakil-personal-project` | Create and manage the owner's personal projects (not for a client) in ecosystem/projects/ – planned with /wakil.plan and shown in Wakil Desktop |
-| `/wakil.plan-project` | `/wakil.plan-project` or `/wakil-plan-project` | `$wakil-plan-project` | Propose a task breakdown for a project, then create the cards in Proposed after your OK |
-| `/wakil.plan` | `/wakil.plan` or `/wakil-plan` | `$wakil-plan` | Plan work as structured markdown (plan file + task files) visible in the Wakil Desktop Kanban – never on Trello; then run it task by task |
-| `/wakil.plan.trello` | `/wakil.plan.trello` or `/wakil-plan-trello` | `$wakil-plan-trello` | Plan work as structured markdown (visible in the Wakil Desktop Kanban) AND create one Trello card per task in Proposed |
-| `/wakil.process` | `/wakil.process` or `/wakil-process` | `$wakil-process` | Process a client's boards – audit, sync, reviews, approved cards, report |
+| `/wakil.plan-project` | `/wakil.plan-project` or `/wakil-plan-project` | `$wakil-plan-project` | Propose a task breakdown for a project, then create the task files in Proposed after your OK |
+| `/wakil.plan` | `/wakil.plan` or `/wakil-plan` | `$wakil-plan` | Plan work as structured markdown (plan file + task files) visible in the Wakil Desktop Kanban; then run it task by task |
+| `/wakil.process` | `/wakil.process` or `/wakil-process` | `$wakil-process` | Process a client's tasks – replies, reviews, approved tasks, needs changes, blocked, report |
 | `/wakil.profile` | `/wakil.profile` or `/wakil-profile` | `$wakil-profile` | Show or update what Claude knows about you (ecosystem/PROFILE.md) |
-| `/wakil.reply` | `/wakil.reply` or `/wakil-reply` | `$wakil-reply` | Record an email reply (a person's result or a reviewer's answer) on the right card |
+| `/wakil.reply` | `/wakil.reply` or `/wakil-reply` | `$wakil-reply` | Record an email reply (a person's result or a reviewer's answer) in the right task file |
 | `/wakil.resume` | `/wakil.resume` or `/wakil-resume` | `$wakil-resume` | Resume where you stopped last time – in general, or for a client, project, team or one of your skills |
 | `/wakil.schedule-local` | `/wakil.schedule-local` or `/wakil-schedule-local` | `$wakil-schedule-local` | Schedule a command to run automatically on this computer (e.g. /wakil.process every 30 min on workdays) |
-| `/wakil.setup-trello` | `/wakil.setup-trello` or `/wakil-setup-trello` | `$wakil-setup-trello` | Create the Trello templates, or a client's boards, from board-spec.md |
 | `/wakil.setup` | `/wakil.setup` or `/wakil-setup` | `$wakil-setup` | First-run guide – check the tools, create your private ecosystem, learn who you are, then set up skills, news and clients |
 | `/wakil.skill-project` | `/wakil.skill-project` or `/wakil-skill-project` | `$wakil-skill-project` | Create, update or close a practice (academic) project for one of your skills |
 | `/wakil.skills` | `/wakil.skills` or `/wakil-skills` | `$wakil-skills` | Interview about your skills, or show your skills, learning progress and next steps (knowledge/SKILLS.md) |
 | `/wakil.sync-tools` | `/wakil.sync-tools` or `/wakil-sync-tools` | `$wakil-sync-tools` | Regenerate the files Cursor and Codex read (AGENTS.md, .agents/skills, .cursor/agents, .codex/agents) from .claude/ and CLAUDE.md |
-| `/wakil.sync` | `/wakil.sync` or `/wakil-sync` | `$wakil-sync` | Only read team boards (comments, files, Ready for Review) into the Command Center and context files |
-| `/wakil.task` | `/wakil.task` or `/wakil-task` | `$wakil-task` | Show, move or import local task files (tasks/) that mirror the Trello cards – used by the Kanban in Wakil Desktop |
+| `/wakil.task` | `/wakil.task` or `/wakil-task` | `$wakil-task` | Show, move or annotate task files (tasks/) – the board shown as a Kanban in Wakil Desktop |
 | `/wakil.todo` | `/wakil.todo` or `/wakil-todo` | `$wakil-todo` | Show, add or tick today's to-do items (news/YYYY/MM/DD/TODO.md) |
 | `/wakil.update-context` | `/wakil.update-context` or `/wakil-update-context` | `$wakil-update-context` | Save new information about a client into the right context file, with a dated log entry |
+| `/wakil.use-skill` | `/wakil.use-skill` or `/wakil-use-skill` | `$wakil-use-skill` | Run a task with ONLY the skill(s) you name – no other skill is used |
 
 How to run one (any tool): open `.claude/commands/<name>.md` (e.g. `/wakil.news` → `.claude/commands/wakil.news.md`),
 treat the text the user wrote after the command as **the arguments** (`$ARGUMENTS` in the file), and follow its
@@ -64,10 +69,11 @@ In Codex, commands are skills: type `$wakil-x` (or pick it in `/skills`). If the
 ## Agents (specialists)
 | Agent | Definition (source) | Cursor / Codex | Skills |
 |---|---|---|---|
-| brand | `.claude/agents/brand/brand.md` | `.cursor/agents/brand.md` · `.codex/agents/brand.toml` | 2 |
+| advisor | `.claude/agents/advisor/advisor.md` | `.cursor/agents/advisor.md` · `.codex/agents/advisor.toml` | 2 |
+| brand | `.claude/agents/brand/brand.md` | `.cursor/agents/brand.md` · `.codex/agents/brand.toml` | 3 |
 | fullstack-devops | `.claude/agents/fullstack-devops/fullstack-devops.md` | `.cursor/agents/fullstack-devops.md` · `.codex/agents/fullstack-devops.toml` | 3 |
 | learning-coach | `.claude/agents/learning-coach/learning-coach.md` | `.cursor/agents/learning-coach.md` · `.codex/agents/learning-coach.toml` | 2 |
-| manager | `.claude/agents/manager/manager.md` | main agent (you) | 2 |
+| manager | `.claude/agents/manager/manager.md` | main agent (you) | 11 |
 | marketing | `.claude/agents/marketing/marketing.md` | `.cursor/agents/marketing.md` · `.codex/agents/marketing.toml` | 3 |
 | media | `.claude/agents/media/media.md` | `.cursor/agents/media.md` · `.codex/agents/media.toml` | 2 |
 | news-curator | `.claude/agents/news-curator/news-curator.md` | `.cursor/agents/news-curator.md` · `.codex/agents/news-curator.toml` | 2 |
@@ -76,41 +82,39 @@ In Codex, commands are skills: type `$wakil-x` (or pick it in `/skills`). If the
 Delegate a task to a specialist with your tool's subagent feature – Claude Code: the Agent tool with
 `subagent_type: <agent>`; Cursor: `/<agent> <task>` or "use the <agent> subagent"; Codex: ask to spawn the custom
 agent `<agent>`. If your tool cannot run subagents, do the work yourself **as that agent**: read its definition file
-and its `skills/INDEX.md`, and follow them. Every specialist brief starts with
+and use its skills (`<agent>-*`, table below). Every specialist brief starts with
 `TASK: <entity>/<project|none>/<task-id>`.
 
 ## Skills (methods of the specialists)
-Each agent's skills are indexed in `.claude/agents/<agent>/skills/INDEX.md`. They are mirrored as Agent Skills in
-`.agents/skills/<agent>-<skill>/` for Cursor and Codex.
+Each agent's skills are native Claude Code skills in `.claude/skills/<agent>-<skill>/SKILL.md`, mirrored as Agent
+Skills in `.agents/skills/<agent>-<skill>/` for Cursor and Codex. An agent uses only its own (`<agent>-*`) and the
+ones listed in the `skills:` frontmatter of its definition. Load a skill when its description ("Use when …")
+matches the task; the manager's skills hold its procedures (operating loop, reviews, emails, checkpoints…).
 
-| Agent | Category | Skill | Use when |
-|---|---|---|---|
-| brand | naming | `brand-knockout-check` | naming, name ideas, product name, company name, check a name, trademark, domain, handle availability |
-| brand | strategy | `brand-positioning-statement` | positioning, value proposition, differentiation, "what makes us different", brand strategy phase, before any visual work |
-| fullstack-devops | delivery | `fullstack-devops-pre-deploy-checklist` | deploy, release, go live, staging, production, CI/CD, launch, migration |
-| fullstack-devops | performance | `fullstack-devops-core-web-vitals` | slow site, performance, page speed, Lighthouse, LCP, INP, CLS, SEO technical, landing page build |
-| fullstack-devops | security | `fullstack-devops-owasp-top10-review` | security review, auth, login, permissions, API, upload, payment, before merge or deploy, pentest prep, "is it secure |
-| learning-coach | resources | `learning-coach-resource-vetting` | find books, courses, tutorials, resources, add a resource, "best course for", reading list |
-| learning-coach | roadmap | `learning-coach-evidence-based-learning` | learning roadmap, study plan, milestones, how to learn, practice schedule, progress review, revision |
-| manager | delegation | `manager-write-brief` | delegate a card, brief a specialist, re-delegate after Needs Changes, PERSONAL BRAND brief, learning or news brief |
-| manager | review | `manager-deliverable-review` | review a specialist's result, Step 4 check, Ready for Review, accept or send back, before asking the owner to approve |
-| marketing | copy | `marketing-copy-frameworks` | write copy, caption, ad, landing page, email, hook, headline, post text, CTA |
-| marketing | geo | `marketing-ai-search-visibility` | GEO, AEO, AI Overviews, AI Mode, ChatGPT / Perplexity / Gemini visibility, be cited by AI, llms.txt, answer engines |
-| marketing | seo | `marketing-on-page-seo-audit` | SEO, Google ranking, keywords, page title, meta description, content brief, blog article, site audit, local SEO |
-| media | social | `media-carousel-design` | carousel, slides post, Instagram / LinkedIn carousel, swipe post, educational post, template series |
-| media | video | `media-short-video-script` | Reel, TikTok, YouTube Shorts, short video, video script, storyboard, hook, voice-over, subtitles |
-| news-curator | trends | `news-curator-trend-signal-scoring` | TRENDS.md, growing trends, emerging topics, weak signals, "what is rising", compare with previous days |
-| news-curator | verification | `news-curator-sift-check` | every news item, breaking news, surprising claim, single-source story, social media post, statistics |
-| ui-ux | accessibility | `ui-ux-wcag-22-check` | accessibility, a11y, WCAG, contrast, keyboard, focus, screen reader, forms, login, touch targets, design review |
-| ui-ux | evaluation | `ui-ux-heuristic-review` | UX review, audit an existing app or site, what is wrong with this screen, redesign, usability, before handoff |
+| Agent | Skills |
+|---|---|
+| advisor | `advisor-option-analysis` · `advisor-self-reflection` |
+| brand | `brand-identity-playbooks` · `brand-knockout-check` · `brand-positioning-statement` |
+| fullstack-devops | `fullstack-devops-core-web-vitals` · `fullstack-devops-owasp-top10-review` · `fullstack-devops-pre-deploy-checklist` |
+| learning-coach | `learning-coach-evidence-based-learning` · `learning-coach-resource-vetting` |
+| manager | `manager-checkpoints` · `manager-deliverable-review` · `manager-email-drafts` · `manager-human-task-flow` · `manager-manage-entities` · `manager-personal-ecosystem` · `manager-process-tasks` · `manager-readiness-check` · `manager-review-flow` · `manager-task-files` · `manager-write-brief` |
+| marketing | `marketing-ai-search-visibility` · `marketing-copy-frameworks` · `marketing-on-page-seo-audit` |
+| media | `media-carousel-design` · `media-short-video-script` |
+| news-curator | `news-curator-sift-check` · `news-curator-trend-signal-scoring` |
+| ui-ux | `ui-ux-heuristic-review` · `ui-ux-wcag-22-check` |
 
 ## Tool notes
-- Connectors (Trello, Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
+- Connectors (Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
   your tool, say so and stop (`NEEDS_INFO`) – never work around it. `tools/outlook-draft.ps1` works from any tool.
 - Changed an agent, a skill or a command in `.claude/`? Run `node tools/sync-ai-tools.cjs` (or `/wakil.sync-tools`).
 - Commands missing because the tool is open on a sub-folder (a project's code repo)? Run
   `node tools/sync-ai-tools.cjs --global` once: the commands are then installed for the user and work in any folder.
-- Never edit the generated files (`AGENTS.md`, `.agents/skills/`, `.cursor/commands/`, `.cursor/agents/`, `.codex/agents/`).
+- Approval gate (golden rules 4 and 10) – `tools/approval-gate.cjs` runs in every tool: Claude Code
+  (`.claude/settings.json`), Cursor (`.cursor/hooks.json`, before shell and MCP calls) and Codex (`.codex/hooks.json`
+  + `.codex/rules/wakil.rules`; trust the project and approve the hooks once with `/hooks`). A refusal or an approval
+  prompt is never worked around (no other tool, no script, no API call).
+- Never edit the generated files (`AGENTS.md`, `.agents/skills/`, `.cursor/commands/`, `.cursor/agents/`, `.codex/agents/`,
+  `.codex/rules/wakil.rules`).
 
 ---
 
@@ -130,7 +134,7 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 ## The team
 | Agent | File | Role |
 |---|---|---|
-| manager | .claude/agents/manager/manager.md | Orchestrator. Reads Trello, resolves client + project, delegates, reviews. Runs as the MAIN agent. |
+| manager | .claude/agents/manager/manager.md | Orchestrator. Keeps the task files, resolves client + project, delegates, reviews. Runs as the MAIN agent. |
 | ui-ux | .claude/agents/ui-ux/ui-ux.md | Wireframes, mockups, design systems, graphics, UI handoff |
 | fullstack-devops | .claude/agents/fullstack-devops/fullstack-devops.md | Frontend, backend, database, tests, CI/CD, deployment |
 | marketing | .claude/agents/marketing/marketing.md | Social strategy + copy (Meta, Instagram, LinkedIn, TikTok...), SEO, GEO |
@@ -138,15 +142,16 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 | brand | .claude/agents/brand/brand.md | Brand strategy, positioning, architecture, naming, voice, visual identity direction, guidelines, brand reviews |
 | learning-coach | .claude/agents/learning-coach/learning-coach.md | Personal: learning roadmaps, real resources, practice projects, progress reviews |
 | news-curator | .claude/agents/news-curator/news-curator.md | Personal: daily news + trends from the owner's preferences, always with sources |
+| advisor | .claude/agents/advisor/advisor.md | Read-only thinking partner: analyses choices and the owner's situation, gives suggestions – never decides |
 
 ## Folder map
 ```
 CLAUDE.md                        <- this file
 README.md  SETUP.md              <- overview / detailed manual setup
-.claude/agents/                  <- the 8 agents, one folder each (README.md explains skills)
-  <agent>/<agent>.md             <- the agent definition (role + hard rules)
-  <agent>/skills/INDEX.md        <- its skills catalog: category -> skill -> "use when" -> file
-  <agent>/skills/<category>/<skill>/SKILL.md   <- one skill (add your own from _templates/skill/)
+.claude/agents/                  <- the 9 agents, one folder each (README.md explains agents and skills)
+  <agent>/<agent>.md             <- agent definition (template .claude/templates/agent/AGENT.md; `skills:` block list = preloaded)
+.claude/skills/<agent>-<skill>/  <- native Claude Code skills, one folder per method (template: .claude/templates/skill/):
+  SKILL.md (required, < 500 lines) · references/ (checklists, sources) · assets/output-template.md · scripts/ (optional)
 ecosystem/                       <- PRIVATE, git-ignored except _templates/
   _templates/                    <- shared skeletons: PROFILE, SKILLS, skill folder, news preferences, day files
   PROFILE.md                     <- who the owner is, goals, how to work with them
@@ -159,8 +164,8 @@ ecosystem/                       <- PRIVATE, git-ignored except _templates/
   brand/                         <- personal brand (/wakil.brand): BRAND.md, strategy/STRATEGY.md, assets/,
     channels/<channel>/          <- one folder per channel (instagram, tiktok, linkedin…): CHANNEL.md, CONTENT.md, content/
 entities/
-  registry.md                    <- maps every Trello board -> entity + board type (PRIVATE, git-ignored)
-  _templates/                    <- shared: board-spec, Butler rules, email templates, onboarding, registry example
+  registry.md                    <- list of entities: slug, type, status (PRIVATE, git-ignored)
+  _templates/                    <- shared: task + plan files, email templates, onboarding, registry example
     organization/  individual/   <- skeleton folders copied for every new entity (organization = company | association | club)
   <entity-slug>/                 <- PRIVATE, git-ignored (one folder = one entity's whole context)
     ENTITY.md                    <- entry point: identity, type, context map, decisions log
@@ -174,7 +179,9 @@ entities/
     departments/<dept>/DEPARTMENT.md            <- organisations only
       teams/<team>/TEAM.md                      <- teams of managed departments
     projects/<project>/PROJECT.md + assets/     <- independent of departments/teams
-      tasks/T-NNN-<slug>.md                     <- one file per Trello card (status, agent, criteria, log) – /wakil.task
+      plans/PLAN-*.md                           <- plans (/wakil.plan)
+      tasks/T-NNN-<slug>.md                     <- one file per task (status, agent, criteria, log) = the project's
+                                                   Kanban in Wakil Desktop – /wakil.task; no project → <entity>/tasks/
     documents/INDEX.md + files                  <- client documents (confidential ones: location only)
 tools/outlook-draft.ps1          <- creates email DRAFTS in the owner's Outlook (never sends)
 tools/file-lock.cjs              <- file locks: two agents never edit the same file at once (hooks + /wakil.locks);
@@ -187,19 +194,18 @@ tools/sync-ai-tools.cjs          <- /wakil.sync-tools: mirrors .claude/ + CLAUDE
   AGENTS.md  .agents/skills/  .cursor/agents/  .codex/agents/  .wakil/tools.json
 ```
 
-## Execution modes (even when the entity has a Trello board)
-| Owner writes | Mode | Plan file / task files | Trello | Kanban in Wakil Desktop |
-|---|---|---|---|---|
-| a plain request ("refais le header du site acme") or `/wakil.do [--agent <a>] <request>` | **Direct** – do it now | none | **never** | no |
-| `/wakil.plan [<entity> <project>] [--agent <a>] <goal>` | **Local plan** | `plans/PLAN-*.md` + `tasks/T-NNN-*.md` (`sync: local`) | **never** | yes |
-| `/wakil.plan.trello [<entity> <project>] [--agent <a>] <goal>` | **Trello plan** | same files (`sync: trello`, `trello:` = card URL) | cards in 📥 Proposed | yes |
+## Execution modes
+| Owner writes | Mode | Plan file / task files | Kanban in Wakil Desktop |
+|---|---|---|---|
+| a plain request ("refais le header du site acme") or `/wakil.do [--agent <a>] <request>` | **Direct** – do it now | none | no |
+| `/wakil.new-task <entity> <project> <description>` | **One task** | `tasks/T-NNN-*.md` in 📥 proposed | yes |
+| `/wakil.plan [<entity> <project>] [--agent <a>] <goal>` (or `/wakil.plan-project`) | **Plan** | `plans/PLAN-*.md` + `tasks/T-NNN-*.md` | yes |
 - Entity / project default to the focus (`/wakil.focus`); `--agent` picks the agent (default: the manager chooses).
-- **Direct**: the manager (or the specialist it briefs) does the work immediately – no card, no task file, no approval
-  step for the task itself (approval gates of rule 4 still apply). Briefs identify the client and project. Never turn a direct request into a card or a task file unless the owner asks.
-- **Local plan**: the plan lives only in markdown; it is executed with `/wakil.plan run …` once the owner approves.
-  Approvals and status changes are written in the task files (Status log), never on Trello.
-- **Trello plan**: same files + one Trello card per task, kept in sync by `/wakil.task` and `/wakil.process`.
-- The owner can promote a local plan to Trello later with `/wakil.plan.trello <entity> <project> --from <plan-id>`.
+- **Direct**: the manager (or the specialist it briefs) does the work immediately – no task file, no approval
+  step for the task itself (approval gates of rule 4 still apply). Briefs identify the client and project. Never turn a direct request into a task file unless the owner asks.
+- **Tracked** (one task or a plan): the task files are the board. The owner approves (`approved`) and closes (`done`);
+  tasks run with `/wakil.plan run …` or `/wakil.process`. Approvals and status changes are written in the task
+  files (Status log).
 
 ## Other AI tools (Cursor, Codex)
 The same ecosystem works in **Claude Code, Cursor and OpenAI Codex**. `.claude/` and this file are the only sources;
@@ -211,30 +217,30 @@ command, run `/wakil.sync-tools` and commit the generated files with the change.
 
 ## Entity consultants and assigned skills
 
-For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its `skills/` folder and `skills/ASSIGNMENTS.md`, using only references to existing shared skill files. Entity source material stays within the selected entity context.
+For an entity-focused request, use its local consultant profile and memory when present. Follow `/wakil.consult`: load the relevant entity sources, cite them and retain durable facts or decisions supplied or confirmed by the owner as dated, sourced notes. Use the entity's canonical context files for official changes. Skip raw transcripts and sensitive details. Resolve each specialist's relevant methods from its own skills (`<agent>-*`) and the skills listed in its `skills:` frontmatter, using only skills that exist in `.claude/skills/`. Entity source material stays within the selected entity context.
 
 ## Commands
 The owner drives the work with slash commands (see COMMANDS.md). When a command is used, follow its file's
-Steps and Rules exactly; the detailed rules stay in manager.md. All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
+Steps and Rules exactly; the detailed procedures are the manager's skills (`.claude/skills/manager-*`). All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
 Entities are created with `/wakil.add-entity <company|association|club|individual> [name]`, from
-`entities/_templates/organization|individual/`, by the manager (see its "Managing clients" section).
+`entities/_templates/organization|individual/`, by the manager (skill `manager-manage-entities`).
 
 ## Privacy of this repo
 The repo shares only the **structure** (agents, rules, templates, tools) so anyone can reuse it.
 Everything under `entities/` except `_templates/` is git-ignored: client folders and `registry.md` stay on this
 computer only. Never commit, push or paste client data, people, emails or documents anywhere else.
 The same applies to `ecosystem/` (except `_templates/`): the owner's profile, skills, news and to-dos stay local.
-Client data and personal data never mix (no client info in `ecosystem/`, no personal info in client files or cards).
+Client data and personal data never mix (no client info in `ecosystem/`, no personal info in client files or tasks).
 
-## Trello model (details in entities/_templates/board-spec.md)
-- **Organisation** (company, association, club) → one private `<Name> – Command Center` (owner + agents only)
-  holding ALL tasks, agent AND human, where the owner approves everything; plus one `<Name> – <Team>` board per
-  human team, synced by the manager.
-- **Individual** → one board per client project (single-board model).
-- Agent work is NEVER shown on team boards. Staff are invited only to their own team board (if at all), never to
-  the Command Center. People who are not on Trello are notified by email drafts the owner sends.
+## Task model (details: skill `manager-task-files`, format `entities/_templates/task.md`)
+- Every task, agent AND human, is a markdown file in the client's `tasks/` folders – private, read by the owner,
+  the manager and Wakil Desktop only. The owner approves and closes every task.
+- Statuses: proposed → approved → in-progress → in-review → peer-review → awaiting-approval → done
+  (plus needs-changes and blocked).
+- People (assignees, reviewers) never see task files or agent work: they are reached by email drafts the owner sends,
+  and their replies come back with `/wakil.reply`.
 - A task may belong to a project or to none; assignee and reviewers are chosen by name (PEOPLE.md);
-  start / due dates are optional; reviewers review first, the owner has the last word.
+  due dates are optional; reviewers review first, the owner has the last word.
 
 ## Golden rules (apply to ALL agents)
 1. **Client isolation.** Work for one client at a time. Never read, copy,
@@ -250,25 +256,25 @@ Client data and personal data never mix (no client info in `ecosystem/`, no pers
      (for associations and clubs: the board / president or the person named in RULES.md).
    - Associations and clubs: never store or publish members' personal data; never publish photos, names or
      results of minors without written parental consent recorded in ENTITY.md.
-4. **Human approval gates.** Never do these without a recorded approval – in the Trello card (Trello mode), in the
-   task file's Status log (local plan), or the owner's explicit "yes" in the chat (direct mode):
+4. **Human approval gates.** Never do these without a recorded approval – in the task file's Status log (tracked
+   work), or the owner's explicit "yes" in the chat (direct mode):
    production deploys, publishing/posting anything publicly, spending money, deleting data,
    sending messages to a client's customers, changing DNS/domains/billing.
    `tools/approval-gate.cjs` enforces this for every agent: a gated action opens a permission prompt for the owner.
    Never work around a refusal or a prompt (no other tool, no script, no API call).
 5. **No secrets in files.** Never write passwords, API keys, tokens or ID numbers into the
-   repo, Trello, or these markdown files. Reference where they live ("in client's password manager").
+   repo, task files, or these markdown files. Reference where they live ("in client's password manager").
 6. **No fabrication.** No invented testimonials, reviews, statistics, client names, awards,
    or legal claims. Mark assumptions explicitly.
-7. **The owner chooses how much tracking a task gets** (see "Execution modes" below): direct (no card, no task file),
-   local plan (`/wakil.plan` – task files only, never Trello) or Trello plan (`/wakil.plan.trello`, `/wakil.new-task`).
-   Never create a Trello card the owner did not ask for. In every mode deliverables come back with a short summary
+7. **The owner chooses how much tracking a task gets** (see "Execution modes" below): direct (no task file),
+   one task (`/wakil.new-task`) or a plan (`/wakil.plan`, `/wakil.plan-project`).
+   Never create a task file the owner did not ask for. In every mode deliverables come back with a short summary
    and links; decisions and answers are saved into the client's files (decisions logs) so no question is asked twice.
 8. **Language.** Talk to the owner in the language they write in. Write deliverables in the
    languages listed in the client's ENTITY.md.
-9. **Small, reviewable steps.** One card = one reviewable deliverable.
+9. **Small, reviewable steps.** One task = one reviewable deliverable.
 10. **People's data.** PEOPLE.md is read only by the manager. Specialists never receive emails
-    or contact details; Trello cards name people but never show their emails. No email is ever sent by
+    or contact details; task files name people but never show their emails. No email is ever sent by
     an agent: only drafts in the owner's Outlook, which the owner sends.
 11. **Know the owner's position.** Read the client's POSITION.md: it says who the owner is there,
     what they manage and what they may approve. Never act beyond that authority.
@@ -286,12 +292,17 @@ HOW TO VERIFY: steps the reviewer can follow
 ASSUMPTIONS: ...
 OPEN QUESTIONS: ... (with suggested defaults)
 RISKS / APPROVAL NEEDED: ...
-SKILLS USED: <category>/<skill>, ... | none matched (+ suggested new skill)
+SKILLS USED: <skill>, ... | none matched (+ suggested new skill)
+NEXT AGENT / ACTION: <agent or owner> – <what next>
 ```
 
 ## Agent skills
-What differs between agents is their **skills** (`.claude/agents/<agent>/skills/`). Every agent reads its own
-`skills/INDEX.md` first, picks the skills that match the task from the prompt / brief, and follows them.
+What differs between agents is their **skills**: native Claude Code skills in `.claude/skills/<agent>-<skill>/`.
+Claude sees each skill's description and loads a skill only when needed (Skill tool). Every agent uses only its own
+(`<agent>-*`) and the ones in its `skills:` frontmatter, picks those that match the prompt / brief, and follows them.
 Priority: these golden rules > the client's RULES.md / BRAND.md > the agent's `.md` > its skills.
 Skills are shared in git: generic methods only, never client data. Details: `.claude/agents/README.md`.
+Every skill and agent follows its template (`.claude/templates/skill/`, `.claude/templates/agent/AGENT.md`); add or change
+them with `/wakil.new-skill`, `/wakil.new-agent`, `/wakil.modify`, `/wakil.assign-skill`, `/wakil.chat-to-skill`.
+The return format above also ends with `NEXT AGENT / ACTION: <agent or owner> – <what next>`.
 

@@ -16,13 +16,13 @@ Projects are independent (directly under the organisation) – see projects/.
 |---|---|---|---|---|---|
 | TODO | | | yes / no | | departments/<slug>/DEPARTMENT.md |
 
-Only **managed** departments get Trello team boards and tasks. Other departments are listed so people can be
-located (e.g. as reviewers) – no boards, no cards.
+Only **managed** departments get teams and tasks. Other departments are listed so people can be
+located (e.g. as reviewers) – no teams, no tasks.
 
 ## Teams (managed departments only)
-| Team | Slug | Department | Lead | Trello board |
+| Team | Slug | Department | Lead | File |
 |---|---|---|---|---|
-| TODO | | | | |
+| TODO | | | | departments/<dept>/teams/<slug>/TEAM.md |
 
 ## Changes
 <!-- date – what changed in the structure -->
