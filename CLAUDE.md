@@ -63,6 +63,8 @@ entities/
 tools/outlook-draft.ps1          <- creates email DRAFTS in the owner's Outlook (never sends)
 tools/file-lock.cjs              <- file locks: two agents never edit the same file at once (hooks + /wakil.locks);
                                     store .wakil/locks/ (PRIVATE, git-ignored)
+tools/approval-gate.cjs          <- hook enforcing rules 4 and 10: refuses sending emails / force-push,
+                                    asks the owner before deploys, spending, DNS, deletions, sharing
 .claude/commands/wakil.<name>.md <- slash commands (/wakil.process, /wakil.overview, /wakil.new-task …) – one file per command
 COMMANDS.md                      <- catalog of all commands, their arguments and schedules
 tools/sync-ai-tools.cjs          <- /wakil.sync-tools: mirrors .claude/ + CLAUDE.md for Cursor and Codex (generated, never edit):
@@ -136,6 +138,8 @@ Client data and personal data never mix (no client info in `ecosystem/`, no pers
    task file's Status log (local plan), or the owner's explicit "yes" in the chat (direct mode):
    production deploys, publishing/posting anything publicly, spending money, deleting data,
    sending messages to a client's customers, changing DNS/domains/billing.
+   `tools/approval-gate.cjs` enforces this for every agent: a gated action opens a permission prompt for the owner.
+   Never work around a refusal or a prompt (no other tool, no script, no API call).
 5. **No secrets in files.** Never write passwords, API keys, tokens or ID numbers into the
    repo, Trello, or these markdown files. Reference where they live ("in client's password manager").
 6. **No fabrication.** No invented testimonials, reviews, statistics, client names, awards,

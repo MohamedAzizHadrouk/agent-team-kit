@@ -1,7 +1,7 @@
 {
   "generator": "tools/sync-ai-tools.cjs",
-  "generatedAt": "2026-11-21T12:10:19.445Z",
-  "sourceMtime": "2026-11-21T12:09:48.904Z",
+  "generatedAt": "2026-12-06T11:18:58.928Z",
+  "sourceMtime": "2026-12-06T11:18:32.582Z",
   "tools": {
     "claude": {
       "reads": [
