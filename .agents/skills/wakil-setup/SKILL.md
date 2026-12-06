@@ -19,7 +19,7 @@ Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: the tex
 ## Purpose
 Make this kit work for **whoever cloned it**: check what is installed, create the private `ecosystem/` folder from
 `ecosystem/_templates/`, interview the owner so Claude understands them (work, life areas, goals, how to work
-together), then offer the optional modules: skills & learning, news & trends, clients, Trello.
+together), then offer the optional modules: skills & learning, news & trends, clients.
 
 ## Arguments
 | Argument | Required | Values | Default |
@@ -34,7 +34,7 @@ together), then offer the optional modules: skills & learning, news & trends, cl
 1. **Tool check** (read-only) and report ✅/⚠️ for each, with the fix:
    - git repo (`git status`) · `.gitignore` contains the `entities/*` and `ecosystem/*` rules
    - agents loaded: manager, brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator
-   - connectors (optional): Trello, Figma, GitHub – try a harmless read; missing → point to SETUP.md steps 2–3
+   - connectors (optional): Figma, GitHub – try a harmless read; missing → point to SETUP.md steps 2–3
    - Outlook drafts (optional, Windows): `tools/outlook-draft.ps1 -DryRun` with a scratchpad body file
    - web search available (needed by /wakil.news and /wakil.learn)
 2. **Create the ecosystem** (only what is missing, never overwrite): copy `ecosystem/_templates/PROFILE.md`,
@@ -44,7 +44,7 @@ together), then offer the optional modules: skills & learning, news & trends, cl
    with a suggested default. Fill `ecosystem/PROFILE.md`, log every answer (dated) in its change log.
    After each section, update SETUP-STATUS.md so the owner can stop and `/wakil.setup --resume` later.
 4. **Modules** (section E): ask which ones to run now. For each "yes", run that command's steps in this session:
-   `/wakil.skills` · `/wakil.news-preferences` · `/wakil.add-entity` (one per client named in B4) · `/wakil.setup-trello --templates`.
+   `/wakil.skills` · `/wakil.news-preferences` · `/wakil.add-entity` (one per client named in B4).
    "Later" → note it as pending in SETUP-STATUS.md.
 5. **Optional automation**: offer `/wakil.schedule-local "/wakil.news" 1d mon-fri 08:00` (only after one manual `/wakil.news` run).
 6. Run `/wakil.check-privacy` to confirm nothing personal is tracked by git.

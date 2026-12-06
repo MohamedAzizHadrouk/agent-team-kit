@@ -35,13 +35,13 @@ once in the right place so no agent asks again.
 2. Update the field (replace `TODO` or the old value) and add a dated line to that file's decisions/changes log:
    `<date> – <what changed> – owner`.
 3. If it contradicts something already recorded → show both and ask which one is right.
-4. If it affects open Trello cards (e.g. new reviewer, new rule) → list the cards and ask before changing them.
+4. If it affects open tasks (e.g. new reviewer, new rule) → list the task files and ask before changing them.
 
 ## Rules
 - Never invent beyond what was said. Never store secrets, ID numbers or personal contact details.
 
 ## Output
-File(s) and lines changed, conflicts found, cards possibly affected.
+File(s) and lines changed, conflicts found, tasks possibly affected.
 
 ## Schedulable
 No.

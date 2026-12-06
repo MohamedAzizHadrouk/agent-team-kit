@@ -14,7 +14,7 @@ Anyone can clone this repo and run `/wakil.setup` to build their own ecosystem �
 ## The team
 | Agent | File | Role |
 |---|---|---|
-| manager | .claude/agents/manager/manager.md | Orchestrator. Reads Trello, resolves client + project, delegates, reviews. Runs as the MAIN agent. |
+| manager | .claude/agents/manager/manager.md | Orchestrator. Keeps the task files, resolves client + project, delegates, reviews. Runs as the MAIN agent. |
 | ui-ux | .claude/agents/ui-ux/ui-ux.md | Wireframes, mockups, design systems, graphics, UI handoff |
 | fullstack-devops | .claude/agents/fullstack-devops/fullstack-devops.md | Frontend, backend, database, tests, CI/CD, deployment |
 | marketing | .claude/agents/marketing/marketing.md | Social strategy + copy (Meta, Instagram, LinkedIn, TikTok...), SEO, GEO |
@@ -42,8 +42,8 @@ ecosystem/                       <- PRIVATE, git-ignored except _templates/
   brand/                         <- personal brand (/wakil.brand): BRAND.md, strategy/STRATEGY.md, assets/,
     channels/<channel>/          <- one folder per channel (instagram, tiktok, linkedin…): CHANNEL.md, CONTENT.md, content/
 entities/
-  registry.md                    <- maps every Trello board -> entity + board type (PRIVATE, git-ignored)
-  _templates/                    <- shared: board-spec, Butler rules, email templates, onboarding, registry example
+  registry.md                    <- list of entities: slug, type, status (PRIVATE, git-ignored)
+  _templates/                    <- shared: task + plan files, email templates, onboarding, registry example
     organization/  individual/   <- skeleton folders copied for every new entity (organization = company | association | club)
   <entity-slug>/                 <- PRIVATE, git-ignored (one folder = one entity's whole context)
     ENTITY.md                    <- entry point: identity, type, context map, decisions log
@@ -57,7 +57,9 @@ entities/
     departments/<dept>/DEPARTMENT.md            <- organisations only
       teams/<team>/TEAM.md                      <- teams of managed departments
     projects/<project>/PROJECT.md + assets/     <- independent of departments/teams
-      tasks/T-NNN-<slug>.md                     <- one file per Trello card (status, agent, criteria, log) – /wakil.task
+      plans/PLAN-*.md                           <- plans (/wakil.plan)
+      tasks/T-NNN-<slug>.md                     <- one file per task (status, agent, criteria, log) = the project's
+                                                   Kanban in Wakil Desktop – /wakil.task; no project → <entity>/tasks/
     documents/INDEX.md + files                  <- client documents (confidential ones: location only)
 tools/outlook-draft.ps1          <- creates email DRAFTS in the owner's Outlook (never sends)
 tools/file-lock.cjs              <- file locks: two agents never edit the same file at once (hooks + /wakil.locks);
@@ -70,19 +72,18 @@ tools/sync-ai-tools.cjs          <- /wakil.sync-tools: mirrors .claude/ + CLAUDE
   AGENTS.md  .agents/skills/  .cursor/agents/  .codex/agents/  .wakil/tools.json
 ```
 
-## Execution modes (even when the entity has a Trello board)
-| Owner writes | Mode | Plan file / task files | Trello | Kanban in Wakil Desktop |
-|---|---|---|---|---|
-| a plain request ("refais le header du site acme") or `/wakil.do [--agent <a>] <request>` | **Direct** – do it now | none | **never** | no |
-| `/wakil.plan [<entity> <project>] [--agent <a>] <goal>` | **Local plan** | `plans/PLAN-*.md` + `tasks/T-NNN-*.md` (`sync: local`) | **never** | yes |
-| `/wakil.plan.trello [<entity> <project>] [--agent <a>] <goal>` | **Trello plan** | same files (`sync: trello`, `trello:` = card URL) | cards in 📥 Proposed | yes |
+## Execution modes
+| Owner writes | Mode | Plan file / task files | Kanban in Wakil Desktop |
+|---|---|---|---|
+| a plain request ("refais le header du site acme") or `/wakil.do [--agent <a>] <request>` | **Direct** – do it now | none | no |
+| `/wakil.new-task <entity> <project> <description>` | **One task** | `tasks/T-NNN-*.md` in 📥 proposed | yes |
+| `/wakil.plan [<entity> <project>] [--agent <a>] <goal>` (or `/wakil.plan-project`) | **Plan** | `plans/PLAN-*.md` + `tasks/T-NNN-*.md` | yes |
 - Entity / project default to the focus (`/wakil.focus`); `--agent` picks the agent (default: the manager chooses).
-- **Direct**: the manager (or the specialist it briefs) does the work immediately – no card, no task file, no approval
-  step for the task itself (approval gates of rule 4 still apply). Briefs identify the client and project. Never turn a direct request into a card or a task file unless the owner asks.
-- **Local plan**: the plan lives only in markdown; it is executed with `/wakil.plan run …` once the owner approves.
-  Approvals and status changes are written in the task files (Status log), never on Trello.
-- **Trello plan**: same files + one Trello card per task, kept in sync by `/wakil.task` and `/wakil.process`.
-- The owner can promote a local plan to Trello later with `/wakil.plan.trello <entity> <project> --from <plan-id>`.
+- **Direct**: the manager (or the specialist it briefs) does the work immediately – no task file, no approval
+  step for the task itself (approval gates of rule 4 still apply). Briefs identify the client and project. Never turn a direct request into a task file unless the owner asks.
+- **Tracked** (one task or a plan): the task files are the board. The owner approves (`approved`) and closes (`done`);
+  tasks run with `/wakil.plan run …` or `/wakil.process`. Approvals and status changes are written in the task
+  files (Status log).
 
 ## Other AI tools (Cursor, Codex)
 The same ecosystem works in **Claude Code, Cursor and OpenAI Codex**. `.claude/` and this file are the only sources;
@@ -107,17 +108,17 @@ The repo shares only the **structure** (agents, rules, templates, tools) so anyo
 Everything under `entities/` except `_templates/` is git-ignored: client folders and `registry.md` stay on this
 computer only. Never commit, push or paste client data, people, emails or documents anywhere else.
 The same applies to `ecosystem/` (except `_templates/`): the owner's profile, skills, news and to-dos stay local.
-Client data and personal data never mix (no client info in `ecosystem/`, no personal info in client files or cards).
+Client data and personal data never mix (no client info in `ecosystem/`, no personal info in client files or tasks).
 
-## Trello model (details in entities/_templates/board-spec.md)
-- **Organisation** (company, association, club) → one private `<Name> – Command Center` (owner + agents only)
-  holding ALL tasks, agent AND human, where the owner approves everything; plus one `<Name> – <Team>` board per
-  human team, synced by the manager.
-- **Individual** → one board per client project (single-board model).
-- Agent work is NEVER shown on team boards. Staff are invited only to their own team board (if at all), never to
-  the Command Center. People who are not on Trello are notified by email drafts the owner sends.
+## Task model (details: skill `manager-task-files`, format `entities/_templates/task.md`)
+- Every task, agent AND human, is a markdown file in the client's `tasks/` folders – private, read by the owner,
+  the manager and Wakil Desktop only. The owner approves and closes every task.
+- Statuses: proposed → approved → in-progress → in-review → peer-review → awaiting-approval → done
+  (plus needs-changes and blocked).
+- People (assignees, reviewers) never see task files or agent work: they are reached by email drafts the owner sends,
+  and their replies come back with `/wakil.reply`.
 - A task may belong to a project or to none; assignee and reviewers are chosen by name (PEOPLE.md);
-  start / due dates are optional; reviewers review first, the owner has the last word.
+  due dates are optional; reviewers review first, the owner has the last word.
 
 ## Golden rules (apply to ALL agents)
 1. **Client isolation.** Work for one client at a time. Never read, copy,
@@ -133,25 +134,25 @@ Client data and personal data never mix (no client info in `ecosystem/`, no pers
      (for associations and clubs: the board / president or the person named in RULES.md).
    - Associations and clubs: never store or publish members' personal data; never publish photos, names or
      results of minors without written parental consent recorded in ENTITY.md.
-4. **Human approval gates.** Never do these without a recorded approval – in the Trello card (Trello mode), in the
-   task file's Status log (local plan), or the owner's explicit "yes" in the chat (direct mode):
+4. **Human approval gates.** Never do these without a recorded approval – in the task file's Status log (tracked
+   work), or the owner's explicit "yes" in the chat (direct mode):
    production deploys, publishing/posting anything publicly, spending money, deleting data,
    sending messages to a client's customers, changing DNS/domains/billing.
    `tools/approval-gate.cjs` enforces this for every agent: a gated action opens a permission prompt for the owner.
    Never work around a refusal or a prompt (no other tool, no script, no API call).
 5. **No secrets in files.** Never write passwords, API keys, tokens or ID numbers into the
-   repo, Trello, or these markdown files. Reference where they live ("in client's password manager").
+   repo, task files, or these markdown files. Reference where they live ("in client's password manager").
 6. **No fabrication.** No invented testimonials, reviews, statistics, client names, awards,
    or legal claims. Mark assumptions explicitly.
-7. **The owner chooses how much tracking a task gets** (see "Execution modes" below): direct (no card, no task file),
-   local plan (`/wakil.plan` – task files only, never Trello) or Trello plan (`/wakil.plan.trello`, `/wakil.new-task`).
-   Never create a Trello card the owner did not ask for. In every mode deliverables come back with a short summary
+7. **The owner chooses how much tracking a task gets** (see "Execution modes" below): direct (no task file),
+   one task (`/wakil.new-task`) or a plan (`/wakil.plan`, `/wakil.plan-project`).
+   Never create a task file the owner did not ask for. In every mode deliverables come back with a short summary
    and links; decisions and answers are saved into the client's files (decisions logs) so no question is asked twice.
 8. **Language.** Talk to the owner in the language they write in. Write deliverables in the
    languages listed in the client's ENTITY.md.
-9. **Small, reviewable steps.** One card = one reviewable deliverable.
+9. **Small, reviewable steps.** One task = one reviewable deliverable.
 10. **People's data.** PEOPLE.md is read only by the manager. Specialists never receive emails
-    or contact details; Trello cards name people but never show their emails. No email is ever sent by
+    or contact details; task files name people but never show their emails. No email is ever sent by
     an agent: only drafts in the owner's Outlook, which the owner sends.
 11. **Know the owner's position.** Read the client's POSITION.md: it says who the owner is there,
     what they manage and what they may approve. Never act beyond that authority.

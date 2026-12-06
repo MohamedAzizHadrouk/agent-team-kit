@@ -27,7 +27,7 @@ every commit or push.
    Any path under `entities/` other than `entities/_templates/`, or under `ecosystem/` other than
    `ecosystem/_templates/` → ❌.
 3. Scan those files for: names of registered client slugs and their people (from each PEOPLE.md), email addresses,
-   Trello board/card links (`trello.com/b/…`, `trello.com/c/…`), phone numbers, tokens/keys patterns.
+   links to private boards, documents or drives, phone numbers, tokens/keys patterns.
    Generic examples (`acme`, `example.com`, `Jane Doe`) are fine.
 4. Also check git history: `git log --all --name-only -- entities/ ecosystem/` (outside `_templates`).
 

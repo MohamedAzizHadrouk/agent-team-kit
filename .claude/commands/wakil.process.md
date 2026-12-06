@@ -1,48 +1,45 @@
 ---
-description: Process a client's boards – audit, sync, reviews, approved cards, report
+description: Process a client's tasks – replies, reviews, approved tasks, needs changes, blocked, report
 argument-hint: <entity-slug|all> [--dry-run]
 ---
-# /wakil.process – Process a client's boards
+# /wakil.process – Process a client's tasks
 
 Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: `$ARGUMENTS`
 
 ## Purpose
-Run the full operating loop for one client (or every active client): keep Trello, the agents, the people and the
-client's context files in sync, and tell the owner what needs them. This is the main daily command.
+Run the full operating loop for one client (or every active client) over its task files (`projects/*/tasks/` and
+`tasks/` – the Kanban in Wakil Desktop): keep the agents, the people and the client's context files in step, and tell
+the owner what needs them. This is the main daily command.
 
 ## Arguments
 | Argument | Required | Values | Default |
 |---|---|---|---|
-| `<entity-slug>` | yes | a slug from `entities/registry.md` (e.g. `acme`) or `all` | – |
-| `--dry-run` | no | flag | off – with it: read everything, write NOTHING (no Trello change, no file change, no draft); report what would happen |
+| `<entity-slug>` | yes | a slug from `entities/registry.md` (e.g. `acme`) or `all` | focus |
+| `--dry-run` | no | flag | off – with it: read everything, write NOTHING (no file change, no draft); report what would happen |
 
 ## Preconditions
-- `entities/registry.md` exists and lists the client's boards (else stop and ask).
-- The client folder `entities/<slug>/` exists (ENTITY.md, POSITION.md, RULES.md…).
+- The client folder `entities/<slug>/` exists (ENTITY.md, POSITION.md, RULES.md…) and is in `entities/registry.md`.
 
 ## Steps
-Follow the skill `manager-process-boards` (operating loop), in this order, for each client:
-1. Resolve the client and its boards from the registry (Step 1). Read CLIENT, POSITION, RULES.
-2. **Team board audit** – every team board with invited members.
-3. **Sync human cards** – read comments/files of every open team card; copy results to the Command Center and into
-   the context files (documents/, INDEX.md, PROJECT.md, BRAND.md…).
-4. **👀 Peer Review** – record reviewer answers; all ✅ → Awaiting Final Approval; any 🔁 → back to the doer.
-5. **✅ Approved – Ready** – max 5 cards, Urgent first: readiness check → 🤖 delegate + check / 👤 dispatch to team board + notify.
-6. **🔁 Needs Changes**, **🏁 Done** (close the human side), **❓ Blocked** (did the owner answer?).
-7. Report.
+Follow the skill `manager-process-tasks` (operating loop), in this order, for each client:
+1. Resolve the client (Step 1). Read ENTITY, POSITION, RULES. List its open task files.
+2. **Replies** – record results and reviewer answers the owner gave you since the last run.
+3. **`peer-review`** – all ✅ → `awaiting-approval`; any 🔁 → back to the doer.
+4. **`approved`** – max 5 tasks, urgent first, dependencies respected: readiness check → 🤖 delegate + check /
+   👤 dispatch + notify the assignee by draft.
+5. **`needs-changes`**, **`done`** (close the human side), **`blocked`** (did the owner answer?).
+6. Report.
 
 ## Rules
-- Never move Command Center cards into ✅ Approved – Ready or 🏁 Done (owner only).
-- Never put agent work on a team board. Never write emails on Trello.
-- Never send email – Outlook drafts only (`tools/outlook-draft.ps1`).
-- Max 5 approved cards per run. Never guess – Blocked with questions instead.
+- Never set a task to `approved` or `done` (owner only).
+- Never send email – Outlook drafts only (`tools/outlook-draft.ps1`); never write emails in task files.
+- Max 5 approved tasks per run. Never guess – `blocked` with questions instead.
 - `--dry-run` → zero writes.
-- Trello cards only: tasks with `sync: local` (from `/wakil.plan`) are never processed here and never pushed to Trello –
-  they run with `/wakil.plan run`. Direct requests never create cards.
+- Direct requests (`/wakil.do`, plain requests) never create task files.
 
 ## Output
 Short report, in this order: ✉️ email drafts to send · 🛑 waiting for your approval · ❓ blocked (questions) ·
-⚠️ audit violations · ✅ done this run · anything odd.
+✅ done this run · anything odd.
 
 ## Schedulable
 Yes. `claude -p "/wakil.process <client>" --agent manager` – see `/wakil.schedule-local`.

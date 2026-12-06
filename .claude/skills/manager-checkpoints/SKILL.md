@@ -28,15 +28,15 @@ scope's section, never other sections.
 ```
 ## project:brand-book
 when: 2026-11-11 16:40 · command: /wakil.process acme
-did: card 10 approved and delegated to ui-ux (v3 draft)
-waiting: owner – final approval of card 10 (https://trello.com/c/…)
-next: review the v3 draft when it lands in Awaiting Final Approval → /wakil.process acme
+did: T-010 approved and delegated to ui-ux (v3 draft)
+waiting: owner – final approval of T-010 (projects/brand-book/tasks/T-010-logo-v3.md)
+next: review the v3 draft when T-010 is awaiting-approval → /wakil.process acme
 note: <owner's --save note, if any>
 ```
 `.last.md` pointer (overwrite, slugs + date only): `scope: acme › project:brand-book` · `when: <YYYY-MM-DD HH:MM>`.
 
 ## Rules
-- Names, slugs and card links only – never emails, contacts, secrets or another client's data.
+- Names, slugs and task ids / paths only – never emails, contacts, secrets or another client's data.
 - With `all`, write one checkpoint per client processed.
 - Scheduled runs update checkpoints too, with `command: … (scheduled)`.
 

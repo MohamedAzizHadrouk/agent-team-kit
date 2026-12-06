@@ -5,7 +5,7 @@ Slug: <project-slug>
 Type of project: website | web app | mobile app | UI/UX design | branding | marketing campaign | internal | other
 Status: planning | active | paused | done
 Created: <YYYY-MM-DD>
-Trello: cards on the `<Organisation> – Command Center` with `Project: <project-slug>` + label `project : <Project name>`
+Tasks: `tasks/T-NNN-*.md` in this folder (Kanban in Wakil Desktop) · plans: `plans/`
 Participants: <team-slug>, <team-slug> | department:<department-slug> | whole organisation
 Project owner / sponsor (name from PEOPLE.md): TODO
 
@@ -44,6 +44,6 @@ Project owner / sponsor (name from PEOPLE.md): TODO
 - See documents/INDEX.md (filter: this project) and assets/
 
 ## Decisions log
-<!-- date – decision/answer – source (owner/client/card) -->
+<!-- date – decision/answer – source (owner/client/task) -->
 
 ## Open questions

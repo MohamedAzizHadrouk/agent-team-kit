@@ -215,7 +215,7 @@ matches the task; the manager's skills hold its procedures (operating loop, revi
 ${skillRows}
 
 ## Tool notes
-- Connectors (Trello, Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
+- Connectors (Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
   your tool, say so and stop (\`NEEDS_INFO\`) – never work around it. \`tools/outlook-draft.ps1\` works from any tool.
 - Changed an agent, a skill or a command in \`.claude/\`? Run \`node tools/sync-ai-tools.cjs\` (or \`/wakil.sync-tools\`).
 - Commands missing because the tool is open on a sub-folder (a project's code repo)? Run

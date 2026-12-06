@@ -1,6 +1,6 @@
 ---
 name: manager-deliverable-review
-description: "manager skill (review) – Review a deliverable. Use when: review a specialist's result, Step 4 check, Ready for Review, accept or send back, before asking the owner to approve. Output: pass → Review flow; fail → specific, actionable feedback on the card."
+description: "manager skill (review) – Review a deliverable. Use when: review a specialist's result, Step 4 check, in-review, accept or send back, before asking the owner to approve. Output: pass → Review flow; fail → specific, actionable feedback in the task file."
 metadata:
   source: ".claude/skills/manager-deliverable-review/SKILL.md"
   agent: "manager"
@@ -11,16 +11,14 @@ metadata:
 # Review a deliverable (your check – agent tasks)
 
 ## Steps
-Move the card to **🔍 In Review** (local plan: `status: in-review`). Check the deliverable against EACH acceptance
-criterion and against BRAND.md / PROJECT.md / RULES.md. Actually open/verify (run tests, read the files, view the
-design) – do not trust the summary.
-- Pass → comment a summary with links; tick the checklist items → skill `manager-review-flow`.
-  Individual boards with no reviewers: 🏁 Done, unless it involves production deploy, public posting, spending or
-  deletion → 🛑 Awaiting Human Approval. Always list exactly what happens on approval and how to roll back when the
-  work has an external effect.
-- Fail → comment specific, actionable feedback; move to **🔁 Needs Changes**; re-delegate (same specialist).
+Set the task to `in-review`. Check the deliverable against EACH acceptance criterion and against BRAND.md /
+PROJECT.md / RULES.md. Actually open/verify (run tests, read the files, view the design) – do not trust the summary.
+- Pass → summary with links in **Results & links**; tick the acceptance criteria → skill `manager-review-flow`.
+  The owner always has the final word (`done` is theirs). Always list exactly what happens on approval and how to
+  roll back when the work has an external effect (production deploy, public posting, spending, deletion).
+- Fail → write specific, actionable feedback in the Status log; set `needs-changes`; re-delegate (same specialist).
   After 2 failed rounds, stop and escalate to the owner with what's wrong.
-- NEEDS_INFO from a specialist → treat like a failed readiness check (❓ Blocked – Needs Info).
+- NEEDS_INFO from a specialist → treat like a failed readiness check (`blocked`).
 
 ## Checklist
 - [ ] **Report format** complete (STATUS, SUMMARY, DELIVERABLES, HOW TO VERIFY, ASSUMPTIONS, OPEN QUESTIONS, RISKS, SKILLS USED).

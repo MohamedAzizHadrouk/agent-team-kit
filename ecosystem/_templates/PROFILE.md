@@ -12,7 +12,7 @@ Updated: TODO
 ## Work
 - What I do (job, roles, own business, freelance…): TODO
 - Companies / clients I work for (→ `entities/` – one folder each, via /wakil.add-entity): TODO
-- My main tools (mail, calendar, Trello, Figma, GitHub, Office…): TODO
+- My main tools (mail, calendar, Figma, GitHub, Office…): TODO
 
 ## Life areas I want help with
 <!-- tick what you want Claude to help with -->

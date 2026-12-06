@@ -1,6 +1,6 @@
 ---
 name: wakil-plan
-description: "Wakil command /wakil.plan – Plan work as structured markdown (plan file + task files) visible in the Wakil Desktop Kanban – never on Trello; then run it task by task. Use only when the user runs /wakil.plan, /wakil-plan or $wakil-plan."
+description: "Wakil command /wakil.plan – Plan work as structured markdown (plan file + task files) visible in the Wakil Desktop Kanban; then run it task by task. Use only when the user runs /wakil.plan, /wakil-plan or $wakil-plan."
 disable-model-invocation: true
 metadata:
   source: ".claude/commands/wakil.plan.md"
@@ -12,15 +12,15 @@ metadata:
 > Arguments: everything the user wrote after the command – expected: `[<entity-slug> <project|none>] [--agent <agent|auto>] <goal> · approve <plan-id|task-ids> · run <plan-id|T-NNN|next|approved> · show [plan-id]`.
 > Read `AGENTS.md` (shared rules) first if you have not yet.
 
-# /wakil.plan – Local plan (markdown only, no Trello)
+# /wakil.plan – Plan (markdown plan + task files)
 
 Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: the text the user wrote after the command
 
 ## Purpose
-Break a request into a clear, ordered plan **without touching Trello**, even when the entity has boards. The plan is
-a markdown plan file + one task file per step; Wakil Desktop shows it as a Kanban (filter by plan, phases, order,
-dependencies, agent). The owner approves, then the agents execute it with `/wakil.plan run`.
-The three modes: plain request = do it now (no plan) · `/wakil.plan` = local plan · `/wakil.plan.trello` = plan + Trello.
+Break a request into a clear, ordered plan. The plan is a markdown plan file + one task file per step; Wakil
+Desktop shows it as a Kanban (filter by plan, phases, order, dependencies, agent). The owner approves, then the
+agents execute it with `/wakil.plan run`.
+The two modes: plain request / `/wakil.do` = do it now (no plan) · `/wakil.plan` = tracked plan.
 
 ## Arguments
 | Argument | Required | Values | Default |
@@ -44,22 +44,21 @@ The three modes: plain request = do it now (no plan) · `/wakil.plan` = local pl
 2. Design the plan: 1–4 **phases**, small tasks (one task = one reviewable deliverable), **order**, **depends**,
    executor (🤖 specialist from `.claude/agents/` or 👤 person from PEOPLE.md – names only), estimate S/M/L,
    3–6 verifiable acceptance criteria each. First tasks collect inputs / validate the base.
-3. Write `plans/PLAN-<YYYY-MM-DD>-<slug>.md` from `entities/_templates/plan.md` (`status: proposed`, `sync: local`)
+3. Write `plans/PLAN-<YYYY-MM-DD>-<slug>.md` from `entities/_templates/plan.md` (`status: proposed`)
    in `projects/<project>/` (or `entities/<entity>/plans/` for `none`; for `personal`: `ecosystem/projects/<project>/plans/` – read PROJECT.md there, never entity files).
 4. Write one file per task in `tasks/` from `entities/_templates/task.md`: next free `T-NNN`, `status: proposed`,
-   `sync: local`, `trello: -`, `plan: <plan-id>`, `phase`, `order`, `depends`, `agent` / `assignee`, `priority`,
+   `plan: <plan-id>`, `phase`, `order`, `depends`, `agent` / `assignee`, `priority`,
    `estimate`, goal, deliverable, acceptance criteria, Status log `- <date> – proposed – manager`.
 5. Show the plan as a table (order · task · executor · depends · estimate) and say: "visible in Wakil Desktop ›
    Projets › <project> › Kanban. Approve with `/wakil.plan approve <plan-id>`".
-6. **Never** create or move a Trello card, label or checklist in this command.
 
 **approve** – only when the owner says so: set `status: approved` on the plan and the chosen tasks (all if a plan id),
 add `- <date> – approved – owner` to each Status log and to the plan's Approval & log.
 
 **run** – execute approved tasks, lowest `order` first, skipping a task whose `depends` are not `done`:
 1. Set the task to `in-progress` (Status log). Agent task → brief the specialist (skill `manager-write-brief`)
-   with first line `TASK: <entity>/<project>/<T-NNN>`; human task → tell the owner who must do what (no email
-   unless asked). 2. Check the result against each acceptance criterion (skill `manager-deliverable-review`). 3. Pass → `awaiting-approval`
+   with first line `TASK: <entity>/<project>/<T-NNN>`; human task → dispatch and notify the assignee (skill
+   `manager-human-task-flow`). 2. Check the result against each acceptance criterion (skill `manager-deliverable-review`). 3. Pass → `awaiting-approval`
    with results in **Results & links**; fail → `needs-changes` and re-brief once, then ask the owner.
    Two tasks run **in parallel** only if they will not edit the same files (same deliverable, same task/plan file,
    same source file): otherwise run them one after the other. A specialist returning "File locked" on a file → the
@@ -72,7 +71,7 @@ Approval gates (CLAUDE.md rule 4) are confirmed in chat and written in the Statu
 **show** – list plans (id, status, tasks done/total) or one plan with its tasks by phase.
 
 ## Rules
-- Local plans never go to Trello – not here, not in `/wakil.process`. To publish one later: `/wakil.plan.trello <entity> <project> --from <plan-id>`.
+- `/wakil.process` also runs approved tasks of every plan of the client; `/wakil.plan run` runs one plan.
 - Task ids are per project and never reused. Never delete a task file: cancelled → `status: done` + note "cancelled".
 - One entity at a time; no other client's data in any file or brief.
 

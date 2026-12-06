@@ -1,6 +1,6 @@
 ---
 name: wakil-new-project
-description: "Wakil command /wakil.new-project – Create a new project for a client (PROJECT.md) and say which Trello label to create. Use only when the user runs /wakil.new-project, /wakil-new-project or $wakil-new-project."
+description: "Wakil command /wakil.new-project – Create a new project for a client (PROJECT.md + its task board in Wakil Desktop). Use only when the user runs /wakil.new-project, /wakil-new-project or $wakil-new-project."
 disable-model-invocation: true
 metadata:
   source: ".claude/commands/wakil.new-project.md"
@@ -18,8 +18,8 @@ Act as the **manager** (`.claude/agents/manager/manager.md`). Arguments: the tex
 
 ## Purpose
 Add a project to a client. For companies, projects are independent of departments and teams (one team, several
-teams, departments or the whole organisation can work on it) and have NO board of their own: their cards live on the
-Command Center with the `project : <name>` label.
+teams, departments or the whole organisation can work on it). Each project keeps its tasks in its own `tasks/`
+folder – its Kanban in Wakil Desktop.
 
 ## Arguments
 | Argument | Required | Values | Default |
@@ -33,19 +33,18 @@ Command Center with the `project : <name>` label.
 
 ## Steps
 1. Slug = lowercase-with-dashes of the name. Copy `entities/_templates/<organization|individual>/projects/example-project/`
-   to `entities/<client>/projects/<slug>/`.
+   to `entities/<client>/projects/<slug>/` (with empty `tasks/` and `plans/`).
 2. Fill what the owner said; ask for: type, participants (teams / departments / whole organisation), deliverables,
    start date / deadline (optional), default reviewers, first priority. Unknown → `TODO`.
 3. Add the project to ENTITY.md › Projects (and the teams' TEAM.md › Projects if participants are teams).
 4. Log the creation (dated) in PROJECT.md › Decisions log and ENTITY.md › Decisions log.
-5. Tell the owner to create the label `project : <Name>` on the Command Center. Offer `/wakil.plan-project` next.
+5. Offer `/wakil.plan-project` (or `/wakil.plan`) next.
 
 ## Rules
 - Never invent goals, budgets, dates or participants.
-- Individuals: the project uses the person's single board (individual model).
 
 ## Output
-Path of the new PROJECT.md, what is still TODO, the label to create, the suggested next command.
+Path of the new PROJECT.md, what is still TODO, the suggested next command.
 
 ## Schedulable
 No.

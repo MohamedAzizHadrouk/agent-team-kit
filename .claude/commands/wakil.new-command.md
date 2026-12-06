@@ -41,4 +41,4 @@ The new file path, the catalog line, how to use it.
 No.
 
 ## Examples
-- `/wakil.new-command weekly-report Summarise last week's done cards per project for the owner`
+- `/wakil.new-command weekly-report Summarise last week's done tasks per project for the owner`

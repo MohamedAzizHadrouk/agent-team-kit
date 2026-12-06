@@ -33,7 +33,7 @@ Commands: `/wakil.setup`, `/wakil.profile`, `/wakil.skills`, `/wakil.learn`, `/w
 
 ## Rules
 - **Isolation both ways**: never put client data into the personal ecosystem, nor personal data into client files,
-  cards or briefs. Trends may be linked to a client's **sector** only (from its ENTITY.md), never its private data.
+  tasks or briefs. Trends may be linked to a client's **sector** only (from its ENTITY.md), never its private data.
 - Create files from `ecosystem/_templates/` (never overwrite an existing file – update field by field and log it).
 - Never invent answers, resources, books, courses or news. Never store ID numbers, passwords, bank or health details.
 - Never buy, enrol, create accounts, post or send anything for the owner's personal side either.

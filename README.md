@@ -3,7 +3,7 @@
 A ready-to-use setup for [Claude Code](https://claude.com/claude-code) that organises **your work and your life**:
 
 - **Entities** – the companies, associations, clubs and individuals you work for or with. A small agent team
-  (manager + brand, UI/UX, dev, marketing, media) runs their tasks from Trello, prepares email drafts in Outlook, and asks
+  (manager + brand, UI/UX, dev, marketing, media) runs their tasks as markdown task files (a Kanban per project in Wakil Desktop), prepares email drafts in Outlook, and asks
   you before anything important.
 - **Personal ecosystem** – Claude learns who you are (profile), tracks your **skills and learning**
   (roadmaps, books, courses, resources, practice projects), builds your **personal brand** (positioning, bios,
@@ -22,7 +22,7 @@ Then type:
 ```
 /wakil.setup
 ```
-`/wakil.setup` checks your tools (git, Trello / Figma / GitHub connectors, Outlook), creates your private `ecosystem/`
+`/wakil.setup` checks your tools (git, Figma / GitHub connectors, Outlook), creates your private `ecosystem/`
 folder, asks about you, and then offers to set up skills, news and your first client. You can stop any time and
 continue with `/wakil.setup --resume`. Manual, step-by-step version: [SETUP.md](SETUP.md).
 
@@ -35,7 +35,7 @@ SETUP.md                detailed manual setup
                         manager (main) + brand, ui-ux, fullstack-devops, marketing, media, learning-coach, news-curator
 .claude/commands/       one file per slash command
 ecosystem/_templates/   skeletons for your personal ecosystem (shared)
-entities/_templates/     skeletons for entities (organisation, individual), Trello board spec, Butler rules, email templates (shared)
+entities/_templates/     skeletons for entities (organisation, individual), task + plan files, email templates (shared)
 tools/outlook-draft.ps1 creates email DRAFTS in Outlook (never sends)
 ```
 Your own data (created by the commands, **never committed**):
@@ -51,7 +51,8 @@ ecosystem/
   brand/                            your personal brand: BRAND.md · strategy/STRATEGY.md · assets/
     channels/<channel>/             one folder per channel (instagram, tiktok, linkedin…): CHANNEL.md · CONTENT.md · content/
 entities/<entity>/                   one folder per entity: company, association, club or individual
-entities/registry.md                 Trello boards → entity
+  projects/<project>/tasks/          one file per task – the project's Kanban in Wakil Desktop
+entities/registry.md                 list of entities (slug, type, status)
 ```
 
 ## Main commands
@@ -61,8 +62,8 @@ entities/registry.md                 Trello boards → entity
 | Learning | `/wakil.skills` · `/wakil.learn <skill>` · `/wakil.add-resource` · `/wakil.skill-project` |
 | News | `/wakil.news-preferences` · `/wakil.news` · `/wakil.todo` |
 | Personal brand | `/wakil.brand --setup` · `/wakil.brand --add-channel <name>` · `/wakil.brand --ideas` · `/wakil.brand --plan` · `/wakil.brand --draft <channel> <topic>` |
-| Entities | `/wakil.add-entity` · `/wakil.focus` · `/wakil.new-task` · `/wakil.plan-project` · `/wakil.process` · `/wakil.overview` · `/wakil.reply` |
-| Maintenance | `/wakil.setup-trello` · `/wakil.schedule-local` · `/wakil.check-privacy` · `/wakil.new-command` |
+| Entities | `/wakil.add-entity` · `/wakil.focus` · `/wakil.new-task` · `/wakil.plan` · `/wakil.task` · `/wakil.process` · `/wakil.overview` · `/wakil.reply` |
+| Maintenance | `/wakil.schedule-local` · `/wakil.check-privacy` · `/wakil.new-command` · `/wakil.sync-tools` |
 
 Full list with arguments: [COMMANDS.md](COMMANDS.md).
 
@@ -72,7 +73,7 @@ Full list with arguments: [COMMANDS.md](COMMANDS.md).
 /wakil.add-resource ux-research book "<title>"  → added to that skill's books/INDEX.md
 /wakil.news                                      → news/<today>/NEWS.md, TRENDS.md, TODO.md
 /wakil.schedule-local "/wakil.news" 1d mon-fri 08:00   → your news every workday morning
-/wakil.add-entity company "Acme"                    → entity folder + Trello boards
+/wakil.add-entity company "Acme"                    → entity folder + registry row
 /wakil.add-entity association "Green Hands"         → same for an association (or club, individual)
 ```
 
@@ -108,4 +109,4 @@ Client data and personal data never mix.
 ## Requirements
 - Claude Code (CLI or desktop app), Cursor, or OpenAI Codex – one is enough
 - Node.js (to run `tools/sync-ai-tools.cjs` after changing agents, skills or commands)
-- Optional: Trello connector (client boards), Figma and GitHub connectors, Outlook desktop on Windows (email drafts)
+- Optional: Figma and GitHub connectors, Outlook desktop on Windows (email drafts), Wakil Desktop (Kanban view of the task files)

@@ -40,10 +40,10 @@ Keep the list short: every listed skill costs context on every run.
 3. Run `/wakil.sync-tools`: it mirrors the skill for Cursor / Codex and warns about missing fields or stale facts.
 
 ## Tools an agent may use (least privilege)
-- An agent without a `tools:` line inherits **every** tool, including every MCP connector (email, Trello, Vercel…).
+- An agent without a `tools:` line inherits **every** tool, including every MCP connector (email, Figma, Vercel…).
   Give it a `tools:` list when it needs only built-in tools (`brand`, `marketing`, `learning-coach`, `news-curator`).
 - Agents that need a connector whose server name differs per computer (`ui-ux` and `media` → Figma, `fullstack-devops` →
-  hosting, `manager` → Trello / email drafts) keep inheriting. On your own copy you can narrow them with
+  hosting, `manager` → email drafts and the specialists' connectors) keep inheriting. On your own copy you can narrow them with
   `tools: …, mcp__<server>__*` or `disallowedTools: mcp__<server>__*` (server names: `/mcp`).
 - Whatever an agent inherits, `tools/approval-gate.cjs` (PreToolUse hook in `.claude/settings.json`) applies to the main
   agent and every sub-agent: it **refuses** sending or forwarding emails/messages and force-pushes, and **asks the

@@ -22,15 +22,14 @@ right person.
 ## Steps
 1. Parse each line. Match existing people by name (update) or add a new row.
 2. Department / team: only if stated or obvious from the job title; otherwise `TODO`. Check they exist in ORG.md.
-3. Columns: Name · Role · Department · Team · Work email · Trello username (`none (not invited)` unless known) ·
-   Can be assignee · Can be reviewer.
+3. Columns: Name · Role · Department · Team · Work email · Can be assignee · Can be reviewer.
 4. If someone leads a team or department, update TEAM.md / DEPARTMENT.md / ORG.md (names only).
 5. Log the change in PEOPLE.md › Changes (dated).
 
 ## Rules
 - WORK contacts only. Refuse and drop: personal emails, phone numbers, addresses, ID numbers, salaries, health/family info.
 - Never invent an email address. Ambiguous name → ask.
-- PEOPLE.md is private (git-ignored); never copy emails to Trello or to specialist agents.
+- PEOPLE.md is private (git-ignored); never copy emails into task files or to specialist agents.
 
 ## Output
 Added / updated / skipped rows (names only), and what is still TODO.

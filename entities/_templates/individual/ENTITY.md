@@ -40,9 +40,6 @@ Created: <YYYY-MM-DD>
 - Consent recorded (date + how): TODO
 - Data protection / legal pages needed for their country: TODO (flag for legal review)
 
-## Trello
-- Board: <Person> – <Project> · <URL> (single-board model)
-
 ## Projects
 - <project-slug> → projects/<project-slug>/PROJECT.md
 

@@ -1,12 +1,13 @@
 # Notification email templates
 
-Used by the Manager to prepare emails for people who are NOT on Trello (or as an extra notice).
+Used by the Manager to prepare emails for the people who take part in tasks (assignees, reviewers) – they never see
+the task files.
 - Created as **drafts** in the owner's Outlook with `tools/outlook-draft.ps1` – the owner reviews and clicks **Send**.
   The Manager never sends emails itself.
 - Recipients come from the client's `PEOPLE.md` (match by name; unknown/ambiguous → ask the owner).
 - Language: the client's default language (ENTITY.md / RULES.md). French versions below; translate if needed.
 - Signature: name + job title from the client's `POSITION.md`.
-- Never include: links to private Trello boards (they can't open them), other people's tasks, agent internals,
+- Never include: task file paths or private links they can't open, other people's tasks, agent internals,
   confidential documents not meant for that person. Include the deliverable as links the person CAN open, or ask
   the owner to attach the file.
 - Body files are written to the session scratchpad (never in the repo) and passed with `-BodyFile`.
