@@ -33,7 +33,7 @@ continues (review, final approval, or changes).
 ## Steps
 1. Find the card (ask if several match). Identify who replied (match the name in PEOPLE.md; never store the address).
 2. Decide the type:
-   - **Result** from the assignee → comment summary + links on the Command Center card (and the team card) → Review flow.
+   - **Result** from the assignee → comment summary + links on the Command Center card (and the team card) → Review flow (skill `manager-review-flow`).
    - **Review answer** from a reviewer → comment `✅ <name>: Validé` or `🔁 <name>: <remarks>` → Review flow rules
      (all ✅ → Awaiting Final Approval; any 🔁 → back to the doer).
 3. Extract useful facts into the context files (like `/wakil.sync` step 4).

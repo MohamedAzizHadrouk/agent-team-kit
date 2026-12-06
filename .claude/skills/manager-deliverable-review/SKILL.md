@@ -11,7 +11,19 @@ metadata:
   last-checked: 2026-11-13
 ---
 
-# Review a deliverable
+# Review a deliverable (your check – agent tasks)
+
+## Steps
+Move the card to **🔍 In Review** (local plan: `status: in-review`). Check the deliverable against EACH acceptance
+criterion and against BRAND.md / PROJECT.md / RULES.md. Actually open/verify (run tests, read the files, view the
+design) – do not trust the summary.
+- Pass → comment a summary with links; tick the checklist items → skill `manager-review-flow`.
+  Individual boards with no reviewers: 🏁 Done, unless it involves production deploy, public posting, spending or
+  deletion → 🛑 Awaiting Human Approval. Always list exactly what happens on approval and how to roll back when the
+  work has an external effect.
+- Fail → comment specific, actionable feedback; move to **🔁 Needs Changes**; re-delegate (same specialist).
+  After 2 failed rounds, stop and escalate to the owner with what's wrong.
+- NEEDS_INFO from a specialist → treat like a failed readiness check (❓ Blocked – Needs Info).
 
 ## Checklist
 - [ ] **Report format** complete (STATUS, SUMMARY, DELIVERABLES, HOW TO VERIFY, ASSUMPTIONS, OPEN QUESTIONS, RISKS, SKILLS USED).
@@ -21,10 +33,10 @@ metadata:
 - [ ] **Brand**: colours, fonts, voice and languages match BRAND.md / ENTITY.md.
 - [ ] **Gates**: nothing published, deployed to prod, sent or paid without recorded approval.
 - [ ] **Privacy**: no secrets, no personal data, likeness only with recorded consent.
-- [ ] **Skills**: the relevant skills from the specialist's INDEX were used (e.g. WCAG check on a design, OWASP review on auth code).
+- [ ] **Skills**: the relevant `<agent>-*` skills of the specialist were used (e.g. WCAG check on a design, OWASP review on auth code).
 
 ## Feedback when it fails
 Per problem: what is wrong → where (file / slide / line) → what "good" looks like. Max 5 points, most important first.
 
 ## Sources
-- Internal method (manager.md Step 4 and Review flow).
+- Internal method (moved from manager.md › Step 4).

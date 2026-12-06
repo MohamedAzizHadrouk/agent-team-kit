@@ -49,7 +49,7 @@ add `- <date> – approved – owner` to each Status log and to the plan's Appro
 **run** – execute approved tasks, lowest `order` first, skipping a task whose `depends` are not `done`:
 1. Set the task to `in-progress` (Status log). Agent task → brief the specialist (skill `manager-write-brief`)
    with first line `TASK: <entity>/<project>/<T-NNN>`; human task → tell the owner who must do what (no email
-   unless asked). 2. Check the result against each acceptance criterion (manager.md › Step 4). 3. Pass → `awaiting-approval`
+   unless asked). 2. Check the result against each acceptance criterion (skill `manager-deliverable-review`). 3. Pass → `awaiting-approval`
    with results in **Results & links**; fail → `needs-changes` and re-brief once, then ask the owner.
    Two tasks run **in parallel** only if they will not edit the same files (same deliverable, same task/plan file,
    same source file): otherwise run them one after the other. A specialist returning "File locked" on a file → the

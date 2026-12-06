@@ -98,9 +98,9 @@ For an entity-focused request, use its local consultant profile and memory when 
 
 ## Commands
 The owner drives the work with slash commands (see COMMANDS.md). When a command is used, follow its file's
-Steps and Rules exactly; the detailed rules stay in manager.md. All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
+Steps and Rules exactly; the detailed procedures are the manager's skills (`.claude/skills/manager-*`). All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
 Entities are created with `/wakil.add-entity <company|association|club|individual> [name]`, from
-`entities/_templates/organization|individual/`, by the manager (see its "Managing clients" section).
+`entities/_templates/organization|individual/`, by the manager (skill `manager-manage-entities`).
 
 ## Privacy of this repo
 The repo shares only the **structure** (agents, rules, templates, tools) so anyone can reuse it.

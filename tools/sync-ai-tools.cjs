@@ -161,7 +161,11 @@ const cmdRows = commands
 const agentRows = agents
   .map((a) => `| ${a.id} | \`${a.file}\` | ${a.id === 'manager' ? 'main agent (you)' : `\`.cursor/agents/${a.id}.md\` · \`.codex/agents/${a.id}.toml\``} | ${a.skills.length} |`)
   .join('\n')
-const skillRows = allSkills.map((s) => `| ${s.agent} | ${s.category} | \`${s.name}\` | ${s.useWhen.replace(/\|/g, '/')} |`).join('\n')
+// One line per agent, names only: Cursor and Codex already read each skill's description from .agents/skills,
+// and a "use when" table per skill would push AGENTS.md past Codex's 32 KiB limit.
+const skillRows = [...new Set(allSkills.map((s) => s.agent))]
+  .map((a) => `| ${a} | ${allSkills.filter((s) => s.agent === a).map((s) => `\`${s.name}\``).join(' · ')} |`)
+  .join('\n')
 write(
   'AGENTS.md',
   `${header('CLAUDE.md + .claude/')}
@@ -203,10 +207,11 @@ and use its skills (\`<agent>-*\`, table below). Every specialist brief starts w
 ## Skills (methods of the specialists)
 Each agent's skills are native Claude Code skills in \`.claude/skills/<agent>-<skill>/SKILL.md\`, mirrored as Agent
 Skills in \`.agents/skills/<agent>-<skill>/\` for Cursor and Codex. An agent uses only its own (\`<agent>-*\`) and the
-ones listed in the \`skills:\` frontmatter of its definition.
+ones listed in the \`skills:\` frontmatter of its definition. Load a skill when its description ("Use when …")
+matches the task; the manager's skills hold its procedures (operating loop, reviews, emails, checkpoints…).
 
-| Agent | Category | Skill | Use when |
-|---|---|---|---|
+| Agent | Skills |
+|---|---|
 ${skillRows}
 
 ## Tool notes

@@ -31,7 +31,7 @@ client's context files in sync, and tell the owner what needs them. This is the 
 - The client folder `entities/<slug>/` exists (ENTITY.md, POSITION.md, RULES.md…).
 
 ## Steps
-Follow manager.md › **Operating loop**, in this order, for each client:
+Follow the skill `manager-process-boards` (operating loop), in this order, for each client:
 1. Resolve the client and its boards from the registry (Step 1). Read CLIENT, POSITION, RULES.
 2. **Team board audit** – every team board with invited members.
 3. **Sync human cards** – read comments/files of every open team card; copy results to the Command Center and into

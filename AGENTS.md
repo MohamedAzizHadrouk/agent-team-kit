@@ -67,7 +67,7 @@ In Codex, commands are skills: type `$wakil-x` (or pick it in `/skills`). If the
 | brand | `.claude/agents/brand/brand.md` | `.cursor/agents/brand.md` · `.codex/agents/brand.toml` | 2 |
 | fullstack-devops | `.claude/agents/fullstack-devops/fullstack-devops.md` | `.cursor/agents/fullstack-devops.md` · `.codex/agents/fullstack-devops.toml` | 3 |
 | learning-coach | `.claude/agents/learning-coach/learning-coach.md` | `.cursor/agents/learning-coach.md` · `.codex/agents/learning-coach.toml` | 2 |
-| manager | `.claude/agents/manager/manager.md` | main agent (you) | 2 |
+| manager | `.claude/agents/manager/manager.md` | main agent (you) | 13 |
 | marketing | `.claude/agents/marketing/marketing.md` | `.cursor/agents/marketing.md` · `.codex/agents/marketing.toml` | 3 |
 | media | `.claude/agents/media/media.md` | `.cursor/agents/media.md` · `.codex/agents/media.toml` | 2 |
 | news-curator | `.claude/agents/news-curator/news-curator.md` | `.cursor/agents/news-curator.md` · `.codex/agents/news-curator.toml` | 2 |
@@ -82,28 +82,19 @@ and use its skills (`<agent>-*`, table below). Every specialist brief starts wit
 ## Skills (methods of the specialists)
 Each agent's skills are native Claude Code skills in `.claude/skills/<agent>-<skill>/SKILL.md`, mirrored as Agent
 Skills in `.agents/skills/<agent>-<skill>/` for Cursor and Codex. An agent uses only its own (`<agent>-*`) and the
-ones listed in the `skills:` frontmatter of its definition.
+ones listed in the `skills:` frontmatter of its definition. Load a skill when its description ("Use when …")
+matches the task; the manager's skills hold its procedures (operating loop, reviews, emails, checkpoints…).
 
-| Agent | Category | Skill | Use when |
-|---|---|---|---|
-| brand | naming | `brand-knockout-check` | naming, name ideas, product name, company name, check a name, trademark, domain, handle availability |
-| brand | strategy | `brand-positioning-statement` | positioning, value proposition, differentiation, "what makes us different", brand strategy phase, before any visual work |
-| fullstack-devops | performance | `fullstack-devops-core-web-vitals` | slow site, performance, page speed, Lighthouse, LCP, INP, CLS, SEO technical, landing page build |
-| fullstack-devops | security | `fullstack-devops-owasp-top10-review` | security review, auth, login, permissions, API, upload, payment, before merge or deploy, pentest prep, 'is it secure' |
-| fullstack-devops | delivery | `fullstack-devops-pre-deploy-checklist` | deploy, release, go live, staging, production, CI/CD, launch, migration |
-| learning-coach | roadmap | `learning-coach-evidence-based-learning` | learning roadmap, study plan, milestones, how to learn, practice schedule, progress review, revision |
-| learning-coach | resources | `learning-coach-resource-vetting` | find books, courses, tutorials, resources, add a resource, "best course for", reading list |
-| manager | review | `manager-deliverable-review` | review a specialist's result, Step 4 check, Ready for Review, accept or send back, before asking the owner to approve |
-| manager | delegation | `manager-write-brief` | delegate a card, brief a specialist, re-delegate after Needs Changes, PERSONAL BRAND brief, learning or news brief |
-| marketing | geo | `marketing-ai-search-visibility` | GEO, AEO, AI Overviews, AI Mode, ChatGPT / Perplexity / Gemini visibility, be cited by AI, llms.txt, answer engines |
-| marketing | copy | `marketing-copy-frameworks` | write copy, caption, ad, landing page, email, hook, headline, post text, CTA |
-| marketing | seo | `marketing-on-page-seo-audit` | SEO, Google ranking, keywords, page title, meta description, content brief, blog article, site audit, local SEO |
-| media | social | `media-carousel-design` | carousel, slides post, Instagram / LinkedIn carousel, swipe post, educational post, template series |
-| media | video | `media-short-video-script` | Reel, TikTok, YouTube Shorts, short video, video script, storyboard, hook, voice-over, subtitles |
-| news-curator | verification | `news-curator-sift-check` | every news item, breaking news, surprising claim, single-source story, social media post, statistics |
-| news-curator | trends | `news-curator-trend-signal-scoring` | TRENDS.md, growing trends, emerging topics, weak signals, "what is rising", compare with previous days |
-| ui-ux | evaluation | `ui-ux-heuristic-review` | UX review, audit an existing app or site, what is wrong with this screen, redesign, usability, before handoff |
-| ui-ux | accessibility | `ui-ux-wcag-22-check` | accessibility, a11y, WCAG, contrast, keyboard, focus, screen reader, forms, login, touch targets, design review |
+| Agent | Skills |
+|---|---|
+| brand | `brand-knockout-check` · `brand-positioning-statement` |
+| fullstack-devops | `fullstack-devops-core-web-vitals` · `fullstack-devops-owasp-top10-review` · `fullstack-devops-pre-deploy-checklist` |
+| learning-coach | `learning-coach-evidence-based-learning` · `learning-coach-resource-vetting` |
+| manager | `manager-checkpoints` · `manager-deliverable-review` · `manager-email-drafts` · `manager-human-task-flow` · `manager-manage-entities` · `manager-personal-ecosystem` · `manager-process-boards` · `manager-readiness-check` · `manager-review-flow` · `manager-task-files` · `manager-team-board-audit` · `manager-trello-conventions` · `manager-write-brief` |
+| marketing | `marketing-ai-search-visibility` · `marketing-copy-frameworks` · `marketing-on-page-seo-audit` |
+| media | `media-carousel-design` · `media-short-video-script` |
+| news-curator | `news-curator-sift-check` · `news-curator-trend-signal-scoring` |
+| ui-ux | `ui-ux-heuristic-review` · `ui-ux-wcag-22-check` |
 
 ## Tool notes
 - Connectors (Trello, Gmail/Outlook, Figma, GitHub…) are configured per tool. If the one a command needs is missing in
@@ -220,9 +211,9 @@ For an entity-focused request, use its local consultant profile and memory when 
 
 ## Commands
 The owner drives the work with slash commands (see COMMANDS.md). When a command is used, follow its file's
-Steps and Rules exactly; the detailed rules stay in manager.md. All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
+Steps and Rules exactly; the detailed procedures are the manager's skills (`.claude/skills/manager-*`). All commands are prefixed `wakil.` (e.g. `/wakil.process`). New commands use the same layout (`/wakil.new-command`) and generic examples only (no real client names – the files are shared).
 Entities are created with `/wakil.add-entity <company|association|club|individual> [name]`, from
-`entities/_templates/organization|individual/`, by the manager (see its "Managing clients" section).
+`entities/_templates/organization|individual/`, by the manager (skill `manager-manage-entities`).
 
 ## Privacy of this repo
 The repo shares only the **structure** (agents, rules, templates, tools) so anyone can reuse it.

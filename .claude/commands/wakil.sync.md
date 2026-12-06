@@ -19,12 +19,12 @@ work, delegating to agents or dispatching new cards.
 - The client has team boards in the registry.
 
 ## Steps
-1. **Team board audit** (manager.md › Team board audit) on boards with invited members.
+1. **Team board audit** (skill `manager-team-board-audit`) on boards with invited members.
 2. For every open team card: read new comments, attachments and links since the last sync.
 3. Summarise them on the linked Command Center card (`🤖 Manager:` comment, summary + links).
 4. Save useful facts into the client's context: non-confidential files → `documents/` + a row in `documents/INDEX.md`;
    decisions/inputs → PROJECT.md / BRAND.md / the right file, dated, "source: team card <title>".
-5. Team card in 🔍 Ready for Review → start the **Review flow** for its Command Center card.
+5. Team card in 🔍 Ready for Review → start the **Review flow** (skill `manager-review-flow`) for its Command Center card.
 
 ## Rules
 - No new dispatch, no agent delegation, no moves into Approved or Done.

@@ -13,7 +13,7 @@ metadata:
 ## Brief skeleton
 ```
 TASK: <entity slug>/<project slug or none>/<task id, e.g. T-004>     (direct mode – no task file: write "MODE: direct" instead)
-CLIENT: <entity slug> (Type: …)          PROJECT: <project or none>
+CLIENT: <entity slug> (Type: …)   TEAM: <team slug or none>   PROJECT: <project or none>
 CARD: <title + Trello link>
 GOAL: one sentence – the outcome, not the activity
 CONTEXT FILES TO READ: exact paths only (ENTITY.md, BRAND.md, PROJECT.md…) – never another client's
@@ -24,11 +24,18 @@ SKILLS TO USE: <optional – the specialist's skills (<agent>-<skill>) that clea
 PREVIOUS FEEDBACK: <only on re-delegation – the reviewer's remarks, verbatim>
 ```
 
+- `CONTEXT FILES TO READ`: ENTITY.md, POSITION.md, RULES.md, BRAND.md, TEAM.md, PROJECT.md of this client – **never PEOPLE.md**.
+- Goal, context links, constraints, deliverable format, acceptance criteria (verbatim) and dates come from the card.
+- Always remind: follow CLAUDE.md; return the standard report format; ask (NEEDS_INFO) rather than guess.
+- Two specialists on one card (e.g. design then code) → run them in sequence and pass the first deliverable to the
+  second in its brief.
+
 ## Checks before sending
-- [ ] Readiness check passed (Step 2 of manager.md); otherwise the card goes to Needs Info, not to a specialist.
+- [ ] Readiness check passed (skill `manager-readiness-check`); otherwise the card goes to Needs Info, not to a specialist.
+- [ ] Nothing from another client pasted into the brief.
 - [ ] No emails, phone numbers or PEOPLE.md data (golden rule 10); people named only if the task needs it.
 - [ ] One card = one deliverable (golden rule 9); split the card if the goal has two outcomes.
 - [ ] Assumptions written as assumptions.
 
 ## Sources
-- Internal method (CLAUDE.md golden rules, manager.md Steps 2–3a).
+- Internal method (CLAUDE.md golden rules; moved from manager.md › Step 3a).

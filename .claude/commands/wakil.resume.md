@@ -4,7 +4,7 @@ argument-hint: [entity-slug [project|team|department] | skill <skill> | personal
 ---
 # /wakil.resume – Pick up where I stopped
 
-Act as the **manager** (`.claude/agents/manager/manager.md`, section "Checkpoints"). Arguments: `$ARGUMENTS`
+Act as the **manager** (`.claude/agents/manager/manager.md`, skill `manager-checkpoints`). Arguments: `$ARGUMENTS`
 
 ## Purpose
 Tell the owner, in one short screen, **where they stopped last time** and **what the next step is**: in general
@@ -26,14 +26,14 @@ departments of the focused client. A name that matches more than one → ask whi
 ## Preconditions
 - For a client: the client is in `entities/registry.md`. For a skill: resolve category/slug or the unique slug in either category or the legacy root. Ask when the slug is ambiguous.
 
-## Where checkpoints live (see manager.md › Checkpoints)
+## Where checkpoints live (see skill `manager-checkpoints`)
 - Client work → `entities/<entity-slug>/.resume.md` (one section per scope: `client`, `project:<p>`, `team:<t>`, `department:<d>`).
 - Personal work → `ecosystem/.resume.md` (one section per scope: `skill:<s>`, `news`, `todo`, `setup`, `profile`).
 - Pointers for the general resume, slugs and dates only → `entities/.last.md` and `ecosystem/.last.md`.
 
 ## Steps
 1. **`--save`** → work out the scope (argument, else the focus, else the last command's context; unclear → ask),
-   write / update that scope's checkpoint (format in manager.md › Checkpoints) with the note, update the matching
+   write / update that scope's checkpoint (format in skill `manager-checkpoints`) with the note, update the matching
    `.last.md` pointer, confirm in one line. Stop.
 2. **`--list`** → read only the two `.last.md` pointers and the `.resume.md` section headers + "Next" lines
    (no other client files); show a numbered list, newest first, max 10, client and personal clearly separated;

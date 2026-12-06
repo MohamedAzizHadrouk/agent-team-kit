@@ -1,7 +1,7 @@
 {
   "generator": "tools/sync-ai-tools.cjs",
-  "generatedAt": "2026-12-06T11:40:57.812Z",
-  "sourceMtime": "2026-12-06T11:28:27.344Z",
+  "generatedAt": "2026-12-06T11:50:34.159Z",
+  "sourceMtime": "2026-12-06T11:50:33.254Z",
   "tools": {
     "claude": {
       "reads": [
@@ -34,7 +34,7 @@
     "commands": 39,
     "agents": 8,
     "subagents": 7,
-    "skills": 18
+    "skills": 29
   },
   "files": [
     ".agents/skills/brand-knockout-check/SKILL.md",
@@ -44,7 +44,18 @@
     ".agents/skills/fullstack-devops-pre-deploy-checklist/SKILL.md",
     ".agents/skills/learning-coach-evidence-based-learning/SKILL.md",
     ".agents/skills/learning-coach-resource-vetting/SKILL.md",
+    ".agents/skills/manager-checkpoints/SKILL.md",
     ".agents/skills/manager-deliverable-review/SKILL.md",
+    ".agents/skills/manager-email-drafts/SKILL.md",
+    ".agents/skills/manager-human-task-flow/SKILL.md",
+    ".agents/skills/manager-manage-entities/SKILL.md",
+    ".agents/skills/manager-personal-ecosystem/SKILL.md",
+    ".agents/skills/manager-process-boards/SKILL.md",
+    ".agents/skills/manager-readiness-check/SKILL.md",
+    ".agents/skills/manager-review-flow/SKILL.md",
+    ".agents/skills/manager-task-files/SKILL.md",
+    ".agents/skills/manager-team-board-audit/SKILL.md",
+    ".agents/skills/manager-trello-conventions/SKILL.md",
     ".agents/skills/manager-write-brief/SKILL.md",
     ".agents/skills/marketing-ai-search-visibility/SKILL.md",
     ".agents/skills/marketing-copy-frameworks/SKILL.md",
