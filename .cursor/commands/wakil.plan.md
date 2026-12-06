@@ -48,7 +48,7 @@ The three modes: plain request = do it now (no plan) · `/wakil.plan` = local pl
 add `- <date> – approved – owner` to each Status log and to the plan's Approval & log.
 
 **run** – execute approved tasks, lowest `order` first, skipping a task whose `depends` are not `done`:
-1. Set the task to `in-progress` (Status log). Agent task → brief the specialist (skill `delegation/write-brief`)
+1. Set the task to `in-progress` (Status log). Agent task → brief the specialist (skill `manager-write-brief`)
    with first line `TASK: <entity>/<project>/<T-NNN>`; human task → tell the owner who must do what (no email
    unless asked). 2. Check the result against each acceptance criterion (manager.md › Step 4). 3. Pass → `awaiting-approval`
    with results in **Results & links**; fail → `needs-changes` and re-brief once, then ask the owner.

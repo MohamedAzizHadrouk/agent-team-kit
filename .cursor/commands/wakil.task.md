@@ -44,7 +44,7 @@ project), mirroring the Trello card. Wakil Desktop reads these files to draw a *
 - One card = one task file; the card URL goes in `trello:`. Names only (never emails), no secrets.
 - Task ids are per project and never reused: `T-001`, `T-002`…
 - Every specialist brief for a task starts with `TASK: <entity-slug>/<project|none>/<task-id>` (skill
-  `delegation/write-brief`).
+  `manager-write-brief`).
 
 ## Output
 The list or the changed task (id, title, old → new status), and the Trello moves done or still to do.
