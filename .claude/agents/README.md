@@ -30,6 +30,17 @@ the `skills/` folder holds the *how-to* for each kind of task, and grows over ti
 2. Copy `_templates/skill/SKILL.md` to `<agent>/skills/<category>/<skill-slug>/SKILL.md` and fill it.
 3. Add one row to `<agent>/skills/INDEX.md`. A skill that is not in the INDEX is not used.
 
+## Tools an agent may use (least privilege)
+- An agent without a `tools:` line inherits **every** tool, including every MCP connector (email, Trello, Vercel…).
+  Give it a `tools:` list when it needs only built-in tools (`brand`, `marketing`, `learning-coach`, `news-curator`).
+- Agents that need a connector whose server name differs per computer (`ui-ux` and `media` → Figma, `fullstack-devops` →
+  hosting, `manager` → Trello / email drafts) keep inheriting. On your own copy you can narrow them with
+  `tools: …, mcp__<server>__*` or `disallowedTools: mcp__<server>__*` (server names: `/mcp`).
+- Whatever an agent inherits, `tools/approval-gate.cjs` (PreToolUse hook in `.claude/settings.json`) applies to the main
+  agent and every sub-agent: it **refuses** sending or forwarding emails/messages and force-pushes, and **asks the
+  owner** before deploys, spending, domains/DNS, deletions, sharing/publishing and pushes to main.
+  Check a tool name with `node tools/approval-gate.cjs test <tool-name> '<json-input>'`.
+
 ## Rules for skill files
 - **Never put `name:` or `description:` in a skill's frontmatter** – Claude Code would load it as an agent.
   Use the keys of the template (`skill`, `category`, `use-when`, …).
